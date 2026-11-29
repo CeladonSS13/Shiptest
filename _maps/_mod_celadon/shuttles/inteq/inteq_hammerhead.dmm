@@ -19,7 +19,7 @@
 	},
 /obj/machinery/door/airlock/command{
 	req_access_txt = "19,3,48";
-	name = "Комната Изобретателя 2 класса"
+	name = "SMES room"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/electrical)
@@ -152,7 +152,7 @@
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium,
-/area/ship/bridge)
+/area/ship/engineering/engine)
 "ax" = (
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "cargo"
@@ -187,6 +187,13 @@
 	dir = 8
 	},
 /obj/effect/turf_decal/industrial/stand_clear,
+/obj/machinery/button/door{
+	dir = 4;
+	id = "Engine";
+	name = "Engine Shutters";
+	pixel_x = -22;
+	pixel_y = 3
+	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/electrical)
 "aE" = (
@@ -348,7 +355,7 @@
 /obj/machinery/button/door{
 	dir = 4;
 	id = "Engine";
-	name = "Двигательные заслонки";
+	name = "Engine Shutters";
 	pixel_x = -22;
 	pixel_y = 3
 	},
@@ -564,6 +571,7 @@
 	dir = 1;
 	layer = 2.041
 	},
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/maintenance/central)
 "ca" = (
@@ -630,7 +638,7 @@
 	layer = 2.041
 	},
 /obj/machinery/door/airlock/command{
-	name = "Мостик";
+	name = "Bridge";
 	dir = 4;
 	explosion_block = 5;
 	req_one_access = list(19,3,48)
@@ -764,7 +772,7 @@
 	},
 /obj/machinery/door/airlock/security/glass{
 	req_access_txt = "3";
-	name = "Карцер"
+	name = "Isolation cell"
 	},
 /turf/open/floor/plating,
 /area/ship/security/prison)
@@ -786,7 +794,7 @@
 /obj/machinery/computer/helm{
 	dir = 8;
 	icon_state = "laptop";
-	req_access_txt = "8486"
+	req_access_txt = "19"
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
@@ -988,6 +996,13 @@
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security/prison)
+"dR" = (
+/obj/machinery/porta_turret/ship/inteq{
+	dir = 1;
+	id = "hammerhead_turrets"
+	},
+/turf/closed/wall/mineral/plastitanium,
+/area/ship/engineering/engine)
 "dS" = (
 /obj/machinery/light_switch{
 	dir = 8;
@@ -1036,7 +1051,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/freezer{
-	name = "Криокапсулы"
+	name = "Cryopods"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/cryo)
@@ -1159,7 +1174,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/command{
-	name = "Спальня";
+	name = "Enforcer class 2 Quarters";
 	req_access_txt = "3"
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -1339,7 +1354,7 @@
 "gj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/door/airlock/public/glass{
-	name = "Комната уборщика"
+	name = "Custodial closet"
 	},
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 4
@@ -1430,7 +1445,7 @@
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium/interior,
-/area/ship/bridge)
+/area/ship/engineering/engine)
 "gF" = (
 /obj/machinery/atmospherics/pipe/simple/dark/hidden/layer5{
 	dir = 8
@@ -1475,6 +1490,13 @@
 "gL" = (
 /turf/closed/wall/mineral/plastitanium/interior,
 /area/ship/crew/janitor)
+"gM" = (
+/obj/machinery/porta_turret/ship/inteq{
+	dir = 1;
+	id = "hammerhead_turrets"
+	},
+/turf/closed/wall/mineral/plastitanium,
+/area/ship/crew/dorm)
 "gO" = (
 /obj/item/clothing/shoes/magboots,
 /obj/machinery/suit_storage_unit/inherit{
@@ -1512,7 +1534,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/public/glass{
-	name = "Кухня"
+	name = "Kitchen"
 	},
 /turf/open/floor/wood,
 /area/ship/crew/canteen/kitchen)
@@ -1540,16 +1562,16 @@
 /obj/structure/disposalpipe/segment{
 	dir = 2
 	},
-/obj/machinery/door/airlock/security{
-	name = "Бриг";
-	req_access_txt = "3"
-	},
 /obj/effect/turf_decal/techfloor{
 	dir = 8
 	},
 /obj/effect/turf_decal/trimline/opaque/yellow/line{
 	layer = 2.039;
 	dir = 8
+	},
+/obj/machinery/door/airlock/security{
+	name = "Brig";
+	req_access_txt = "3"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security/prison)
@@ -1689,7 +1711,7 @@
 /area/ship/cargo/office)
 "ia" = (
 /obj/machinery/vending/security/wall{
-	req_access_txt = "8485";
+	req_access_txt = "3";
 	pixel_y = 28;
 	all_items_free = 1
 	},
@@ -1763,10 +1785,6 @@
 /obj/machinery/door/poddoor/shutters/preopen{
 	id = "Brig"
 	},
-/obj/machinery/door/airlock/security{
-	name = "Бриг";
-	req_access_txt = "3"
-	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 1
 	},
@@ -1777,6 +1795,10 @@
 /obj/effect/turf_decal/trimline/opaque/yellow/line{
 	dir = 4;
 	layer = 2.039
+	},
+/obj/machinery/door/airlock/security{
+	name = "Brig";
+	req_access_txt = "3"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security/prison)
@@ -1880,7 +1902,6 @@
 /turf/open/floor/wood,
 /area/ship/crew/dorm)
 "iS" = (
-/obj/machinery/newscaster/directional/south,
 /obj/effect/turf_decal/techfloor,
 /obj/effect/turf_decal/trimline/opaque/yellow/line{
 	layer = 2.040
@@ -2296,9 +2317,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
-	},
 /obj/effect/turf_decal/techfloor{
 	dir = 8;
 	layer = 2.031
@@ -2374,9 +2392,6 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/structure/cable{
 	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
 	},
 /obj/machinery/light/directional/west,
 /obj/effect/turf_decal/techfloor{
@@ -2489,7 +2504,7 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/power/shuttle/engine/electric/tech2,
+/obj/machinery/power/shuttle/engine/electric/tech1,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "nb" = (
@@ -2640,6 +2655,7 @@
 	layer = 2.041
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/maintenance/central)
 "nY" = (
@@ -2672,14 +2688,14 @@
 /area/ship/security/armory)
 "ob" = (
 /obj/machinery/door/window/southright{
-	name = "Стойка"
+	name = "Kitchen"
 	},
 /obj/machinery/door/firedoor,
 /turf/open/floor/plastic,
 /area/ship/crew/canteen/kitchen)
 "od" = (
 /obj/machinery/door/airlock/security{
-	name = "Бриг";
+	name = "Brig";
 	req_access_txt = "3"
 	},
 /obj/machinery/door/poddoor/shutters/preopen{
@@ -2749,9 +2765,9 @@
 /obj/structure/cable/yellow{
 	icon_state = "1-2"
 	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/structure/disposalpipe/segment,
 /obj/effect/decal/cleanable/dirt,
+/obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "oB" = (
@@ -2869,7 +2885,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/security{
-	name = "Бриг";
+	name = "Brig";
 	req_access_txt = "3"
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -2916,13 +2932,13 @@
 	pixel_y = 5
 	},
 /obj/machinery/button/door{
-	name = "Локдаун Карго";
+	name = "Cargo Lockdown";
 	id = "cargo";
 	pixel_x = -9;
 	pixel_y = 10
 	},
 /obj/machinery/button/door{
-	name = "Локдаун брига";
+	name = "Brig Lockdown";
 	id = "Brig";
 	pixel_x = -9
 	},
@@ -2965,6 +2981,10 @@
 	},
 /turf/open/floor/carpet/orange,
 /area/ship/crew)
+"pr" = (
+/obj/machinery/suit_storage_unit/mining/eva,
+/turf/template_noop,
+/area/template_noop)
 "ps" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/effect/turf_decal/siding/wood/walnut{
@@ -3039,7 +3059,7 @@
 "qd" = (
 /obj/machinery/door/airlock/security/glass{
 	req_access_txt = "3";
-	name = "Камера содержания"
+	name = "Prison cell"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
@@ -3053,28 +3073,28 @@
 /obj/machinery/button/door{
 	dir = 8;
 	id = "Hamm_ext_win";
-	name = "Наружные окна";
+	name = "External Shutters";
 	pixel_x = 32;
 	pixel_y = 7
 	},
 /obj/machinery/button/door{
 	dir = 8;
 	id = "Hamm_bridge";
-	name = "Локдаун мостика";
+	name = "Bridge Lockdown";
 	pixel_x = 32;
 	pixel_y = -7
 	},
 /obj/machinery/button/door{
 	dir = 8;
 	id = "Hamm_inn_win";
-	name = "Обзорные окна мостика";
+	name = "Bridge Observation Shutters";
 	pixel_x = 22;
 	pixel_y = -7
 	},
 /obj/machinery/button/door{
 	dir = 8;
 	id = "Centr_lock";
-	name = "Локдаун центрального корридора";
+	name = "Main Coridor Lockdown";
 	pixel_x = 22;
 	pixel_y = 7
 	},
@@ -3129,6 +3149,7 @@
 	layer = 2.040;
 	dir = 6
 	},
+/obj/machinery/newscaster/directional/south,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering/communications)
 "qm" = (
@@ -3154,9 +3175,6 @@
 	name = "IRMG shortwave intercom";
 	pixel_y = -8
 	},
-/obj/machinery/newscaster/directional/east{
-	pixel_y = 7
-	},
 /obj/item/paper{
 	name = "Scrape paper";
 	default_raw_text = "Корабль не доукомплектован , прошу выслать оставшееся снаряжение."
@@ -3177,6 +3195,9 @@
 	},
 /obj/effect/turf_decal/spline/fancy/transparent/black{
 	dir = 8
+	},
+/obj/machinery/newscaster/directional/east{
+	pixel_y = 7
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/bridge)
@@ -3271,7 +3292,7 @@
 	},
 /obj/machinery/button/door{
 	id = "Armory";
-	name = "Локдаун"
+	name = "Lockdown"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/security/armory)
@@ -3289,6 +3310,7 @@
 	layer = 2.040;
 	dir = 5
 	},
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/cargo/office)
 "rC" = (
@@ -3352,7 +3374,7 @@
 /obj/machinery/button/door{
 	dir = 1;
 	id = "Hamm_cargo_exit";
-	name = "Внешние створки карго";
+	name = "Cargo Exit Shutters";
 	pixel_y = -20
 	},
 /obj/machinery/button/shieldwallgen{
@@ -3383,7 +3405,7 @@
 /obj/machinery/light/directional/north,
 /obj/machinery/button/door{
 	pixel_y = 22;
-	name = "Внешние створки брига";
+	name = "Brig Exit Shutters";
 	id = "Brig_exit";
 	req_access_txt = "3";
 	req_ship_access = 1
@@ -3411,10 +3433,6 @@
 "rZ" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 5
-	},
-/obj/item/radio/intercom/directional/south{
-	pixel_x = -5;
-	pixel_y = -28
 	},
 /obj/machinery/light/small/directional/west,
 /obj/machinery/light_switch{
@@ -3685,7 +3703,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/highsecurity{
-	name = "Горячий контур";
+	name = "Plasma thrusters";
 	req_access_txt = "3"
 	},
 /turf/open/floor/plasteel/stairs{
@@ -3838,6 +3856,12 @@
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/maintenance/central)
+"tW" = (
+/obj/machinery/porta_turret/ship/inteq{
+	id = "hammerhead_turrets"
+	},
+/turf/closed/wall/mineral/plastitanium,
+/area/ship/security/armory)
 "tZ" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 4
@@ -3873,6 +3897,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 5
 	},
+/obj/machinery/newscaster/directional/east,
 /turf/open/floor/wood,
 /area/ship/crew/canteen/kitchen)
 "ud" = (
@@ -4153,7 +4178,7 @@
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium,
-/area/ship/bridge)
+/area/ship/security/prison)
 "vZ" = (
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden{
 	dir = 9
@@ -4348,6 +4373,7 @@
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/item/cigbutt,
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/maintenance/central)
 "xm" = (
@@ -4495,6 +4521,7 @@
 /obj/effect/turf_decal/siding/wood/walnut{
 	dir = 1
 	},
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/wood,
 /area/ship/crew/dorm)
 "yb" = (
@@ -4506,7 +4533,7 @@
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium/nodiagonal,
-/area/ship/bridge)
+/area/ship/engineering/communications)
 "yj" = (
 /obj/structure/window/plasma/reinforced/spawner/west,
 /obj/structure/window/plasma/reinforced/spawner,
@@ -4747,7 +4774,7 @@
 	dir = 4
 	},
 /obj/machinery/button/door{
-	name = "Оружейная брига";
+	name = "Armory Shutters";
 	id = "Brig_arm";
 	req_access_txt = "3";
 	pixel_y = 28;
@@ -4866,7 +4893,6 @@
 /obj/item/radio/headset/inteq/alt,
 /obj/item/clothing/accessory/holster,
 /obj/item/clothing/suit/armor/vest/inteq,
-/obj/item/shield/riot/tele,
 /obj/item/clothing/head/helmet/swat,
 /obj/item/clothing/glasses/hud/security/sunglasses/inteq,
 /obj/item/storage/backpack/ert{
@@ -5101,7 +5127,7 @@
 /area/ship/cargo/office)
 "AD" = (
 /obj/machinery/button/ignition{
-	pixel_y = 20;
+	pixel_y = 22;
 	id = "atmos_incinerator_igniter";
 	pixel_x = 9;
 	req_access_txt = "10"
@@ -5114,17 +5140,17 @@
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/button/door{
-	pixel_y = 28;
-	name = "Выхлопная заслонка";
+	pixel_y = 22;
+	name = "Exhaust Shutters";
 	id = "Eng_Ex";
-	pixel_x = -4;
-	req_access_txt = "10"
+	req_access_txt = "10";
+	pixel_x = -2
 	},
 /obj/machinery/button/door{
-	pixel_y = 18;
-	name = "Обзорные заслонки";
+	pixel_y = 22;
+	name = "Inspection Shutters";
 	id = "Eng_inn";
-	pixel_x = -4;
+	pixel_x = -10;
 	req_access_txt = "10"
 	},
 /turf/open/floor/plating,
@@ -5160,7 +5186,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/command{
-	name = "Спальня";
+	name = "Vanguard Quarters";
 	req_access_txt = "20"
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -5217,10 +5243,6 @@
 	pixel_y = 5;
 	pixel_x = -5
 	},
-/obj/item/pipe_dispenser{
-	pixel_x = -10;
-	pixel_y = 0
-	},
 /obj/item/areaeditor/shuttle,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/electrical)
@@ -5232,7 +5254,6 @@
 	dir = 8
 	},
 /obj/machinery/light/small/directional/west,
-/obj/item/radio/intercom/directional/south,
 /obj/effect/spawner/bunk_bed{
 	dir = 4
 	},
@@ -5337,7 +5358,7 @@
 	pixel_x = -32
 	},
 /obj/machinery/suit_storage_unit/inherit/industrial{
-	req_access_txt = "8484"
+	req_access_txt = "10"
 	},
 /obj/item/clothing/shoes/magboots/advance,
 /obj/item/clothing/mask/balaclava/inteq,
@@ -5509,7 +5530,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/medical{
-	name = "Мед.пункт"
+	name = "Medical"
 	},
 /turf/open/floor/plasteel/mono/white,
 /area/ship/medical)
@@ -5541,7 +5562,7 @@
 	pixel_y = -35
 	},
 /obj/machinery/power/smes/engineering{
-	req_access_txt = "8484"
+	req_access_txt = "10"
 	},
 /obj/structure/cable{
 	icon_state = "0-4"
@@ -5578,7 +5599,7 @@
 "Cf" = (
 /obj/effect/turf_decal/techfloor/orange,
 /obj/machinery/power/smes/engineering{
-	req_access_txt = "8484"
+	req_access_txt = "10"
 	},
 /obj/structure/cable{
 	icon_state = "0-4"
@@ -5650,7 +5671,7 @@
 "CQ" = (
 /obj/machinery/door/airlock/freezer{
 	dir = 4;
-	name = "Кабинка";
+	name = "Toilet";
 	id_tag = "Toilet_cabin"
 	},
 /turf/open/floor/plasteel/patterned/brushed,
@@ -5685,9 +5706,6 @@
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/security/prison)
 "Do" = (
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
-	dir = 8
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/simple/dark/hidden/layer5{
 	dir = 10
@@ -5700,6 +5718,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
 "Dp" = (
@@ -5890,7 +5909,6 @@
 /obj/structure/closet/crate/engineering,
 /obj/item/storage/cans/sixbeer,
 /obj/item/storage/cans/sixbeer,
-/obj/item/storage/box/maid,
 /obj/effect/decal/cleanable/cobweb,
 /turf/open/floor/plating,
 /area/ship/engineering/engine)
@@ -6038,7 +6056,6 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/security/prison)
@@ -6067,7 +6084,7 @@
 /obj/machinery/button/door{
 	dir = 1;
 	id = "Hamm_cell1";
-	name = "Карцер";
+	name = "Isolation Cell Shutters";
 	pixel_x = 10;
 	pixel_y = -20;
 	req_access_txt = "3";
@@ -6076,7 +6093,7 @@
 /obj/machinery/button/door{
 	dir = 1;
 	id = "Hamm_cell2";
-	name = "Общая камера";
+	name = "Prison cell Shutters";
 	pixel_y = -20;
 	req_access_txt = "3";
 	pixel_x = -10;
@@ -6204,6 +6221,10 @@
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 10;
 	layer = 2.030
+	},
+/obj/machinery/button/door{
+	id = "Armory";
+	name = "Локдаун"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/cryo)
@@ -6342,7 +6363,7 @@
 	id = "Centr_lock"
 	},
 /obj/machinery/door/airlock/public/glass{
-	name = "Дормиторий"
+	name = "Dormitories"
 	},
 /turf/open/floor/wood,
 /area/ship/crew/dorm)
@@ -6480,7 +6501,6 @@
 /obj/item/grenade/smokebomb,
 /obj/item/grenade/smokebomb,
 /obj/item/grenade/frag,
-/obj/item/storage/backpack/duffelbag/syndie/c4,
 /obj/structure/closet/wall/orange/directional/east{
 	req_access_txt = "3";
 	req_ship_access = 1
@@ -6616,6 +6636,13 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
+/area/ship/engineering/electrical)
+"GM" = (
+/obj/machinery/porta_turret/ship/inteq{
+	dir = 8;
+	id = "hammerhead_turrets"
+	},
+/turf/closed/wall/mineral/plastitanium,
 /area/ship/engineering/electrical)
 "GQ" = (
 /obj/machinery/light/directional/north,
@@ -6947,14 +6974,14 @@
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium,
-/area/ship/bridge)
+/area/ship/cargo/office)
 "Im" = (
 /obj/machinery/porta_turret/ship/inteq{
 	dir = 1;
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium,
-/area/ship/bridge)
+/area/ship/medical)
 "Iq" = (
 /obj/structure/window/plasma/reinforced/spawner,
 /obj/machinery/atmospherics/components/unary/outlet_injector/atmos/toxin_input,
@@ -7054,7 +7081,7 @@
 	layer = 2.042
 	},
 /obj/machinery/door/airlock/engineering{
-	name = "Двигательный отсек"
+	name = "Engine"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -7087,9 +7114,6 @@
 /turf/closed/wall/mineral/plastitanium/interior,
 /area/ship/cargo/office)
 "IT" = (
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 9
-	},
 /obj/structure/disposalpipe/trunk{
 	dir = 8
 	},
@@ -7167,7 +7191,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/atmos{
-	name = "Атмос"
+	name = "Atmospherics"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/atmospherics)
@@ -7225,7 +7249,7 @@
 	},
 /obj/machinery/door/airlock/command{
 	req_access_txt = "19,3,48";
-	name = "Комната Изобретателя 2 класса"
+	name = "SMES room"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/electrical)
@@ -7396,6 +7420,7 @@
 	layer = 2.040;
 	dir = 5
 	},
+/obj/machinery/newscaster/directional/north,
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/engineering/communications)
 "Kn" = (
@@ -7480,7 +7505,6 @@
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
-/obj/machinery/newscaster/directional/south,
 /obj/effect/turf_decal/siding/wood/walnut,
 /turf/open/floor/wood,
 /area/ship/crew/canteen/kitchen)
@@ -7527,7 +7551,7 @@
 /obj/item/soap{
 	pixel_y = -8
 	},
-/obj/item/stack/tile/plasteel/tech/grid,
+/obj/effect/turf_decal/steeldecal/steel_decals_central7,
 /turf/open/floor/plasteel/freezer,
 /area/ship/crew/janitor)
 "Lh" = (
@@ -7540,7 +7564,13 @@
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium,
-/area/ship/bridge)
+/area/ship/engineering/communications)
+"Lm" = (
+/obj/machinery/porta_turret/ship/inteq{
+	id = "hammerhead_turrets"
+	},
+/turf/closed/wall/mineral/plastitanium,
+/area/ship/security/prison)
 "Ln" = (
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /obj/machinery/atmospherics/components/trinary/mixer{
@@ -7556,12 +7586,14 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/junction/flip,
 /obj/effect/turf_decal/techfloor/corner{
 	dir = 1
 	},
 /obj/effect/turf_decal/trimline/opaque/yellow/corner{
 	dir = 1
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 6
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/maintenance/central)
@@ -7587,9 +7619,6 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/structure/cable{
 	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
 	},
 /obj/machinery/firealarm/directional/west,
 /obj/effect/turf_decal/techfloor{
@@ -8000,7 +8029,7 @@
 /obj/structure/cable{
 	icon_state = "0-4"
 	},
-/obj/machinery/power/shuttle/engine/electric/tech2,
+/obj/machinery/power/shuttle/engine/electric/tech1,
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "Oq" = (
@@ -8024,7 +8053,6 @@
 /turf/open/floor/engine/o2,
 /area/ship/engineering/atmospherics)
 "OE" = (
-/obj/machinery/newscaster/directional/south,
 /obj/effect/turf_decal/siding/wood/walnut,
 /turf/open/floor/wood,
 /area/ship/crew/dorm)
@@ -8188,7 +8216,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/security{
-	name = "Бриг";
+	name = "Brig";
 	req_access_txt = "3"
 	},
 /turf/open/floor/plasteel/mono/dark,
@@ -8248,7 +8276,7 @@
 	id = "hammerhead_turrets"
 	},
 /turf/closed/wall/mineral/plastitanium,
-/area/ship/bridge)
+/area/ship/engineering/atmospherics)
 "PC" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -8278,7 +8306,7 @@
 	dir = 1
 	},
 /obj/machinery/door/airlock/mining{
-	name = "Офис";
+	name = "QM office";
 	dir = 4
 	},
 /turf/open/floor/plasteel/mono,
@@ -8505,12 +8533,6 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 8
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
 /turf/closed/wall/mineral/plastitanium/interior,
 /area/ship/bridge)
 "Qz" = (
@@ -8707,7 +8729,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/engineering{
-	name = "Двигательный отсек"
+	name = "Engine"
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/engine)
@@ -8722,6 +8744,9 @@
 	dir = 8
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
 /turf/open/floor/plating,
 /area/ship/maintenance/central)
 "Su" = (
@@ -8994,6 +9019,12 @@
 /obj/effect/spawner/random/maintenance/seven,
 /turf/open/floor/plating,
 /area/ship/cargo/office)
+"Uk" = (
+/obj/machinery/porta_turret/ship/inteq{
+	id = "hammerhead_turrets"
+	},
+/turf/closed/wall/mineral/plastitanium,
+/area/ship/engineering/electrical)
 "Un" = (
 /obj/effect/decal/cleanable/plasma,
 /obj/machinery/atmospherics/pipe/simple/cyan/hidden/layer5{
@@ -9102,7 +9133,7 @@
 	dir = 4
 	},
 /obj/machinery/door/airlock/security{
-	name = "Бриг";
+	name = "Brig";
 	req_access_txt = "3"
 	},
 /turf/open/floor/engine{
@@ -9429,7 +9460,7 @@
 /obj/item/soap{
 	pixel_y = -8
 	},
-/obj/item/stack/tile/plasteel/tech/grid,
+/obj/effect/turf_decal/steeldecal/steel_decals_central7,
 /turf/open/floor/plasteel/freezer,
 /area/ship/crew/janitor)
 "WJ" = (
@@ -9631,9 +9662,6 @@
 	},
 /obj/structure/cable{
 	icon_state = "2-4"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
 	},
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -9992,7 +10020,7 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/freezer{
-	name = "Уборная"
+	name = "Bathroom"
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew/janitor)
@@ -10072,9 +10100,6 @@
 /obj/structure/cable{
 	icon_state = "1-2"
 	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
-	},
 /obj/effect/turf_decal/techfloor{
 	dir = 8;
 	layer = 2.031
@@ -10105,9 +10130,6 @@
 	dir = 8
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/communications)
@@ -10222,7 +10244,7 @@ Vx
 Vx
 Vx
 Vx
-aw
+GM
 Jy
 wW
 Ok
@@ -10450,7 +10472,7 @@ Vx
 Vx
 Vx
 fn
-Im
+dR
 fO
 tH
 tH
@@ -10472,7 +10494,7 @@ tF
 tF
 wW
 wW
-PB
+Uk
 fn
 Vx
 Vx
@@ -10732,7 +10754,7 @@ Vx
 Vx
 Vx
 fn
-Im
+gM
 eL
 Bm
 GD
@@ -11239,7 +11261,7 @@ ml
 ml
 ml
 RP
-PB
+tW
 fn
 Vx
 Vx
@@ -11636,7 +11658,7 @@ Vx
 "}
 (43,1,1) = {"
 Vx
-Im
+dR
 CM
 tH
 tH
@@ -11771,7 +11793,7 @@ sR
 Dg
 Dg
 br
-PB
+Lm
 Vx
 "}
 (47,1,1) = {"
@@ -12060,7 +12082,7 @@ Vx
 Vx
 Vx
 Vx
-Vx
+pr
 Vx
 gG
 tI
