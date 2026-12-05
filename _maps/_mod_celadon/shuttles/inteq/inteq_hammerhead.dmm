@@ -2981,10 +2981,6 @@
 	},
 /turf/open/floor/carpet/orange,
 /area/ship/crew)
-"pr" = (
-/obj/machinery/suit_storage_unit/mining/eva,
-/turf/template_noop,
-/area/template_noop)
 "ps" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /obj/effect/turf_decal/siding/wood/walnut{
@@ -5562,7 +5558,7 @@
 	pixel_y = -35
 	},
 /obj/machinery/power/smes/engineering{
-	req_access_txt = "10"
+	req_access_txt = null
 	},
 /obj/structure/cable{
 	icon_state = "0-4"
@@ -5599,7 +5595,7 @@
 "Cf" = (
 /obj/effect/turf_decal/techfloor/orange,
 /obj/machinery/power/smes/engineering{
-	req_access_txt = "10"
+	req_access_txt = null
 	},
 /obj/structure/cable{
 	icon_state = "0-4"
@@ -10271,10 +10267,10 @@ fO
 fO
 Vx
 fO
-tb
 Jm
 Jm
 tb
+Jm
 Jm
 fO
 Vx
@@ -12082,7 +12078,7 @@ Vx
 Vx
 Vx
 Vx
-pr
+Vx
 Vx
 gG
 tI
