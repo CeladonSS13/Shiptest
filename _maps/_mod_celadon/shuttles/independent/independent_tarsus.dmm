@@ -166,6 +166,7 @@
 /obj/effect/turf_decal/spline/fancy/transparent/deforestblue/corner{
 	dir = 4
 	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
 "eJ" = (
@@ -437,6 +438,7 @@
 /obj/effect/turf_decal/siding/wood/maple{
 	dir = 6
 	},
+/obj/machinery/light/directional/east,
 /turf/open/floor/carpet/blue,
 /area/ship/bridge)
 "iU" = (
@@ -552,6 +554,9 @@
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/borderfloor,
 /obj/effect/turf_decal/spline/fancy/transparent/purple/corner,
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
+	dir = 1
+	},
 /turf/open/floor/plasteel,
 /area/ship/hallway/starboard)
 "li" = (
@@ -620,13 +625,13 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
 /obj/effect/turf_decal/borderfloor{
 	dir = 1
 	},
 /obj/effect/turf_decal/spline/fancy/transparent/lime/corner{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
 	dir = 1
 	},
 /turf/open/floor/plasteel,
@@ -1153,13 +1158,11 @@
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
 	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
 /obj/effect/turf_decal/borderfloor,
 /obj/effect/turf_decal/spline/fancy/transparent/lime/corner{
 	dir = 8
 	},
+/obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
 "xO" = (
@@ -1198,12 +1201,6 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
 /obj/effect/turf_decal/borderfloor{
 	dir = 1
 	},
@@ -1216,6 +1213,12 @@
 /obj/machinery/firealarm/directional/north{
 	pixel_x = 8;
 	pixel_y = 36
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
+	dir = 4
+	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4{
+	dir = 1
 	},
 /turf/open/floor/plasteel,
 /area/ship/hallway/starboard)
@@ -1925,7 +1928,6 @@
 /obj/effect/turf_decal/siding/wood/maple{
 	dir = 5
 	},
-/obj/machinery/light/floor,
 /turf/open/floor/carpet/blue,
 /area/ship/bridge)
 "JU" = (
@@ -2058,6 +2060,9 @@
 /obj/effect/turf_decal/borderfloor,
 /obj/effect/turf_decal/spline/fancy/transparent/purple/corner{
 	dir = 8
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2{
+	dir = 1
 	},
 /turf/open/floor/plasteel,
 /area/ship/hallway/starboard)
@@ -2250,6 +2255,7 @@
 /obj/effect/turf_decal/spline/fancy/transparent/deforestblue/corner{
 	dir = 1
 	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
 "Ol" = (
@@ -2536,9 +2542,6 @@
 /obj/structure/cable{
 	icon_state = "4-8"
 	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
@@ -2551,6 +2554,7 @@
 	pixel_x = 8;
 	pixel_y = -30
 	},
+/obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
 "SS" = (
