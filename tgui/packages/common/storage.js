@@ -105,6 +105,12 @@ class IndexedDbBackend {
       req.onerror = () => {
         reject(new Error('Failed to open IDB: ' + req.error));
       };
+      // [/CELADON-EDIT] шанс то чуть ли нулевой что стрельнет этот поинт, но иначе был бы краш, вроде
+      // [/CELADON-ADD]
+      req.onblocked = () => {
+        reject(new Error('IDB open blocked'));
+      };
+      // [/CELADON-EDIT]
     });
   }
 
@@ -160,9 +166,27 @@ class StorageProxy {
       if (testIndexedDb()) {
         try {
           const backend = new IndexedDbBackend();
+          // [/CELADON-EDIT] есть шанс что IDB заклинит и вся панель будет вечно ждать его. Не нядя такого
+          // [/CELADON-ADD]
+          await Promise.race([
+            backend.dbPromise,
+            new Promise((_, reject) => {
+              setTimeout(() => reject(new Error('IDB open timeout')), 2000);
+            }),
+          ]);
+          return backend;
+          } catch {
+          if (typeof Byond !== 'undefined') {
+            Byond.sendMessage('storageFallback', { reason: 'idb-failed' });
+          }
+        }
+        // [/CELADON-REMOVE]
+        /*
           await backend.dbPromise;
           return backend;
         } catch {}
+        */
+        // [/CELADON-EDIT]
       }
       if (testLocalStorage()) {
         return new LocalStorageBackend();
