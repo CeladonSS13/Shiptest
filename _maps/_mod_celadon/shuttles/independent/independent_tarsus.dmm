@@ -1313,7 +1313,10 @@
 	dir = 8;
 	id = "tarsuscargo"
 	},
-/turf/open/floor/plating,
+/obj/effect/turf_decal/arrows/white{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech,
 /area/ship/cargo)
 "zF" = (
 /obj/effect/turf_decal/borderfloorblack{
@@ -2104,7 +2107,10 @@
 	dir = 8;
 	id = "tarsuscargo"
 	},
-/turf/open/floor/plating,
+/obj/effect/turf_decal/arrows/white{
+	dir = 8
+	},
+/turf/open/floor/plasteel/tech,
 /area/ship/cargo)
 "Ls" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2{
@@ -2130,7 +2136,7 @@
 	dir = 8;
 	id = "tarsuscargo"
 	},
-/turf/open/floor/plating,
+/turf/open/floor/plasteel/tech,
 /area/ship/cargo)
 "LH" = (
 /turf/closed/wall/mineral/plastitanium,
@@ -2397,6 +2403,7 @@
 /obj/machinery/door/airlock/command{
 	name = "Captain Quarters"
 	},
+/obj/machinery/door/firedoor/heavy,
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "Rr" = (
