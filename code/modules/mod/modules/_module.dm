@@ -227,7 +227,14 @@
 /// Called when an activated module without a device is active and the user alt/middle-clicks
 /obj/item/mod/module/proc/on_special_click(mob/source, atom/target)
 	SIGNAL_HANDLER
+	// [/CELADON-EDIT] Железное правило - ни Ини, Ни SS не должны спать
+	// [/CELADON-ADD]
+	INVOKE_ASYNC(src, PROC_REF(on_select_use), target)
+	// [/CELADON-REMOVE]
+	/*
 	on_select_use(target)
+	*/
+	// [/CELADON-EDIT]
 	return COMSIG_MOB_CANCEL_CLICKON
 
 /// Called on the MODsuit's process
