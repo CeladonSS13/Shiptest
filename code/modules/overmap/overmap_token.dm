@@ -135,7 +135,7 @@
 /**
  * Updates the screen object, which is displayed on all connected helms
  */
-/obj/overmap/proc/update_screen()
+/obj/overmap/proc/update_screen(nudge = 0)	// [/CELADON-EDIT] добавленно "nudge = 0". Данные о надобности ресетать в растяг
 	if(render_map)
 		var/list/visible_turfs = list()
 		// [CELADON-EDIT] - OVERMAP SENSOR - Это вагабонд насрал
@@ -150,8 +150,17 @@
 
 		cam_screen?.vis_contents = visible_turfs
 		cam_background.icon_state = "clear"
-		cam_background.fill_rect(1, 1, size_x, size_y)
+		cam_background.fill_rect(1, 1, size_x + nudge, size_y + nudge) // [/CELADON-EDIT] добавленно "+ nudge"
 		return TRUE
+
+// [/CELADON-EDIT] - проц для принудительного перерасчёта
+// [/CELADON-ADD]
+/obj/overmap/proc/force_screen_refresh()
+	if(!render_map || !cam_background)
+		return
+	update_screen(1)
+	addtimer(CALLBACK(src, PROC_REF(update_screen)), 2)
+// [/CELADON-EDIT]
 
 /obj/overmap/proc/choose_token(mob/user)
 	var/nearby_objects = parent.current_overmap.overmap_container[parent.x][parent.y]
