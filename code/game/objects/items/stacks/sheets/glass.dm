@@ -357,11 +357,11 @@ GLOBAL_LIST_INIT(plastitaniumglass_recipes, list(
 /obj/item/shard/welder_act(mob/living/user, obj/item/I)
 	..()
 	if(I.use_tool(src, user, 0, volume=50))
-		var/obj/item/stack/sheet/NG = new weld_material(user.loc)
+		var/obj/item/stack/sheet/NG = new weld_material(user.loc, null, FALSE)// [/CELADON-EDIT] - главная причина - осколок не должен сам напрашиваться  встак здесь, иначе он ломает цикл авто вставки далее
 		for(var/obj/item/stack/sheet/G in user.loc)
-			if(G == NG)
+			if(G == NG || QDELETED(G) || G.amount >= G.max_amount)// [/CELADON-EDIT]
 				continue
-			if(G.amount >= G.max_amount)
+			if(!G.can_merge(NG, TRUE))// [/CELADON-EDIT]
 				continue
 			G.attackby(NG, user)
 		to_chat(user, span_notice("You add the newly-formed [NG.name] to the stack. It now contains [NG.amount] sheet\s."))
