@@ -31,7 +31,7 @@ SUBSYSTEM_DEF(overmap_stuff)
 				i.token.update_screen()
 			var/list/smooth_anim = list("x" = round(i.x_pixels_moved), "y" = round(i.y_pixels_moved))
 
-			// [/CELADON-EDIT] По текущему коду, у нас Хэлм-камера за раз может переместиться
+			/* По текущему коду, у нас Хэлм-камера за раз может переместиться
 			// максимум на 1 гигаклетку. Тоесть раз в пару секунд вызов, расчёт, и прыг на клетку.
 			// Но по текущим расчётам, скорость выше 72Gm/s заставит кораблик лететь больше
 			// гигатайла за условную единицу времени. И того получаем, что в очередь у нас
@@ -41,8 +41,8 @@ SUBSYSTEM_DEF(overmap_stuff)
 			//
 			// Для проверки - улучши кораблик и разгонись до 90-100 скорости сейчас, и после
 			// изменения кода. Камера теперь не отстаёт, хы
+			*/
 
-			// [/CELADON-ADD]
 			var/shift_x = 0
 			var/shift_y = 0
 			while(i.x_pixels_moved >= 16)
@@ -61,23 +61,6 @@ SUBSYSTEM_DEF(overmap_stuff)
 				i.position_to_move["x"] = i.x + shift_x
 			if(shift_y)
 				i.position_to_move["y"] = i.y + shift_y
-			// [/CELADON-REMOVE]
-			/*
-			if(i.x_pixels_moved >= 16)
-				i.x_pixels_moved = i.x_pixels_moved-32
-				i.position_to_move["x"] = i.x+1
-			if(i.x_pixels_moved <= -16)
-				i.x_pixels_moved = i.x_pixels_moved+32
-				i.position_to_move["x"] = i.x-1
-			if(i.y_pixels_moved >= 16)
-				i.y_pixels_moved = i.y_pixels_moved-32
-				i.position_to_move["y"] = i.y+1
-			if(i.y_pixels_moved <= -16)
-				i.y_pixels_moved = i.y_pixels_moved+32
-				i.position_to_move["y"] = i.y-1
-			*/
-			// [/CELADON-EDIT]
-
 
 			if(i.token)
 				i.token.pixel_w = i.last_anim["x"]
