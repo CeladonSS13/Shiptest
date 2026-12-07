@@ -247,7 +247,7 @@
 	if(can_see(user, M, ranged_scan_distance))
 		user.changeNext_move(CLICK_CD_RANGE)
 		M.Beam(user, icon_state = "medbeam", time = 5, beam_color = "#9ce")
-		attack(M, user)
+		afterattack(M, user, TRUE, params) // [/CELADON-EDIT] - пре атак игнорирует прочие просьбы, в том числе просьбу о чеке дальности в базового
 		return
 
 // MARK: Bluespace-RPD

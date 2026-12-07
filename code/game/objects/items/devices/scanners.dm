@@ -113,6 +113,15 @@ GENE SCANNER
 		if(SCANMODE_SURGICAL)
 			to_chat(user, span_notice("You switch the health analyzer to report surgical status."))
 
+// [/CELADON-EDIT] - пре атак игнорирует прочие просьбы, что даёт возможность кликать сканером даже по неподходящим местам. Пример - по точке на теле где операция
+// [/CELADON-ADD]
+/obj/item/healthanalyzer/pre_attack(atom/A, mob/living/user, params)
+	if(isliving(A))
+		afterattack(A, user, TRUE, params)
+		return TRUE
+	return ..()
+// [/CELADON-EDIT]
+
 /obj/item/healthanalyzer/afterattack(mob/living/target, mob/user, proximity)
 	. = ..()
 	if (!proximity)
