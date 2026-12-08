@@ -62,35 +62,6 @@
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/atmospherics)
-"ah" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/door/poddoor/shutters/preopen{
-	explosion_block = 7;
-	id = "Centr_lock"
-	},
-/obj/machinery/door/airlock/highsecurity{
-	explosion_block = 7;
-	req_access_txt = "3";
-	name = "Укрепленная оружейная"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/machinery/door/poddoor/shutters/preopen{
-	explosion_block = 7;
-	id = "Armory"
-	},
-/obj/effect/decal/cleanable/blood/footprints,
-/obj/effect/decal/cleanable/ash/snappop_phoenix,
-/turf/open/floor/plating{
-	explosion_block = 7
-	},
-/area/ship/security/armory)
 "am" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/effect/turf_decal/trimline/opaque/yellow/filled/warning,
@@ -975,27 +946,6 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/atmospherics)
-"dz" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 8
-	},
-/obj/machinery/door/airlock/command{
-	name = "Мостик";
-	dir = 4;
-	explosion_block = 5;
-	req_one_access = list(19,3,48)
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Hamm_bridge";
-	dir = 4;
-	explosion_block = 5;
-	name = "Мостик"
-	},
-/turf/open/floor/plasteel/dark,
-/area/ship/bridge)
 "dA" = (
 /obj/machinery/vending/engivend{
 	req_access = null;
@@ -1470,30 +1420,6 @@
 	},
 /turf/open/floor/wood,
 /area/ship/crew/canteen/kitchen)
-"gv" = (
-/obj/machinery/door/airlock/engineering{
-	name = "Двигательный отсек"
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Centr_lock"
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/dark/hidden/layer5,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/structure/disposalpipe/segment,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/turf/open/floor/plating,
-/area/ship/engineering/engine)
 "gw" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -1724,10 +1650,6 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/security/armory)
-"hD" = (
-/obj/effect/decal/cleanable/squid_ink,
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/maintenance/central)
 "hK" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/dark/hidden/layer5{
@@ -1746,11 +1668,6 @@
 /obj/machinery/atmospherics/pipe/simple/purple/hidden/layer1,
 /turf/open/floor/plasteel/tech,
 /area/ship/engineering/atmospherics)
-"hO" = (
-/obj/machinery/light/directional/north,
-/obj/effect/decal/cleanable/robot_debris,
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/maintenance/central)
 "hP" = (
 /obj/machinery/computer/crew,
 /obj/effect/turf_decal/techfloor{
@@ -2244,29 +2161,6 @@
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/communications)
-"kD" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/door/airlock/mining{
-	name = "Cargo"
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "cargo"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
-	},
-/turf/open/floor/plasteel/patterned/grid,
-/area/ship/cargo/office)
 "kI" = (
 /turf/open/floor/carpet/orange,
 /area/ship/bridge)
@@ -3083,7 +2977,7 @@
 /area/ship/engineering/communications)
 "pq" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
+	dir = 4
 	},
 /turf/open/floor/carpet/orange,
 /area/ship/crew)
@@ -3381,30 +3275,6 @@
 "rc" = (
 /turf/closed/wall/mineral/plastitanium/interior,
 /area/ship/crew/cryo)
-"rh" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/door/airlock/highsecurity{
-	name = "Maints";
-	req_access_txt = "3"
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Brig"
-	},
-/turf/open/floor/plasteel/tech,
-/area/ship/engineering/communications)
 "ri" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 1
@@ -3422,23 +3292,6 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/security/armory)
-"rw" = (
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Centr_lock"
-	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/machinery/door/airlock/engineering{
-	name = "Двигательный отсек"
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/engineering/engine)
 "rA" = (
 /obj/structure/table/rolling,
 /obj/item/reagent_containers/food/drinks/coffee{
@@ -5109,25 +4962,6 @@
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/cryo)
-"Ai" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/door/airlock/command{
-	name = "Спальня";
-	req_access_txt = "3"
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Centr_lock"
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/floor/carpet/red_gold,
-/area/ship/crew/crewtwo)
 "Ak" = (
 /obj/structure/cable{
 	icon_state = "4-8"
@@ -8000,33 +7834,6 @@
 /obj/effect/turf_decal/siding/thinplating/dark,
 /turf/open/floor/plasteel/tech,
 /area/ship/crew/dorm)
-"MP" = (
-/obj/machinery/light/directional/north,
-/obj/effect/turf_decal/corner/opaque/yellow/border{
-	dir = 8
-	},
-/obj/effect/turf_decal/corner/opaque/yellow/border{
-	dir = 1
-	},
-/obj/structure/table/reinforced,
-/obj/machinery/recharger{
-	pixel_x = 5;
-	pixel_y = 5
-	},
-/obj/effect/decal/cleanable/cobweb,
-/obj/machinery/button/door{
-	name = "Локдаун Карго";
-	id = "cargo";
-	pixel_x = -9;
-	pixel_y = 10
-	},
-/obj/machinery/button/door{
-	name = "Локдаун брига";
-	id = "Brig";
-	pixel_x = -9
-	},
-/turf/open/floor/plasteel/dark,
-/area/ship/bridge)
 "MR" = (
 /turf/closed/wall/mineral/plastitanium,
 /area/ship/engineering/atmospherics)
@@ -8442,23 +8249,6 @@
 	},
 /turf/open/floor/plasteel/patterned/brushed,
 /area/ship/crew/janitor)
-"Pk" = (
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/door/airlock/medical{
-	name = "Мед.пункт"
-	},
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Centr_lock"
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/turf/open/floor/mineral/titanium/white,
-/area/ship/medical)
 "Pt" = (
 /obj/item/radio/intercom/directional/west,
 /obj/structure/table/chem,
@@ -8623,29 +8413,6 @@
 /obj/machinery/air_sensor/atmos/air_tank,
 /turf/open/floor/engine/air,
 /area/ship/engineering/atmospherics)
-"Qf" = (
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Centr_lock"
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/structure/cable/yellow{
-	icon_state = "1-2"
-	},
-/obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/door/airlock/command{
-	name = "Комната Изобретателя 2 класса"
-	},
-/turf/open/floor/plasteel/tech/grid,
-/area/ship/engineering/electrical)
 "Qj" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 1
@@ -8826,31 +8593,6 @@
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/maintenance/central)
-"QN" = (
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
-	},
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 1
-	},
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 2
-	},
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "cargo"
-	},
-/obj/machinery/door/airlock/highsecurity{
-	name = "Maints";
-	req_access_txt = "3"
-	},
-/turf/open/floor/plasteel/tech,
-/area/ship/engineering/communications)
 "QP" = (
 /obj/structure/table/reinforced,
 /obj/machinery/computer/helm/viewscreen/computer{
@@ -8941,17 +8683,6 @@
 "RP" = (
 /turf/closed/wall/mineral/plastitanium,
 /area/ship/security/armory)
-"RU" = (
-/obj/structure/table/reinforced,
-/obj/machinery/door/window/brigdoor{
-	req_access_txt = "8485"
-	},
-/obj/machinery/door/firedoor,
-/obj/machinery/door/poddoor/shutters{
-	id = "Brig_arm"
-	},
-/turf/open/floor/plasteel/dark,
-/area/ship/security/prison)
 "Sa" = (
 /obj/effect/turf_decal/atmos/mix,
 /turf/open/floor/engine/airless,
@@ -9043,28 +8774,6 @@
 	},
 /turf/open/floor/plasteel/mono/dark,
 /area/ship/crew)
-"SH" = (
-/obj/machinery/door/poddoor/shutters/preopen{
-	id = "Centr_lock";
-	dir = 4
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 8
-	},
-/obj/machinery/door/firedoor/border_only{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/purple/hidden/layer1{
-	dir = 8
-	},
-/obj/machinery/door/airlock/highsecurity{
-	name = "Горячий контур";
-	req_access_txt = "3"
-	},
-/turf/open/floor/plasteel/stairs{
-	dir = 4
-	},
-/area/ship/engineering/engine)
 "SK" = (
 /obj/structure/disposalpipe/segment{
 	dir = 2
@@ -9467,20 +9176,6 @@
 	},
 /turf/open/floor/plasteel/telecomms_floor,
 /area/ship/engineering/atmospherics)
-"Ve" = (
-/obj/structure/cable{
-	icon_state = "1-2"
-	},
-/obj/machinery/door/airlock/security{
-	req_access_txt = "3";
-	name = "Armory"
-	},
-/obj/machinery/door/firedoor,
-/obj/machinery/door/poddoor/shutters{
-	id = "Brig_arm"
-	},
-/turf/open/floor/plasteel/dark,
-/area/ship/security/prison)
 "Vf" = (
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 8
@@ -10391,7 +10086,7 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/door/poddoor/shutters/preopen{
-	id = "Brig"
+	id = "cargo"
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/firedoor/border_only{
@@ -10678,7 +10373,7 @@ mc
 tH
 tH
 tH
-SH
+td
 tH
 tH
 tH
@@ -10711,11 +10406,11 @@ oz
 Do
 wc
 bk
-gv
+Sp
 bP
 OS
 mM
-Qf
+Jw
 az
 YC
 GL
@@ -10817,7 +10512,7 @@ rP
 bh
 au
 rP
-hO
+bU
 hx
 ul
 kn
@@ -10960,7 +10655,7 @@ FE
 LG
 vF
 oy
-oO
+Jk
 cb
 hK
 Fn
@@ -11450,7 +11145,7 @@ BM
 LG
 yB
 Ye
-ah
+UI
 YL
 hz
 rp
@@ -11793,7 +11488,7 @@ Vx
 Vx
 tN
 sK
-FH
+zD
 Hi
 Kh
 IE
@@ -11908,7 +11603,7 @@ xm
 MA
 Dv
 Sz
-VB
+ap
 Yl
 BB
 kY
@@ -11971,14 +11666,14 @@ Lz
 Zy
 lL
 lv
-kD
+Zy
 Lp
 wa
 sV
-pk
+gX
 eg
 xa
-Zp
+OX
 bd
 jC
 Ng
@@ -12156,7 +11851,7 @@ oT
 Sm
 LT
 Hq
-RU
+DM
 ia
 sn
 Ds
@@ -12191,7 +11886,7 @@ OL
 UA
 Ne
 PZ
-Ve
+fx
 hy
 dj
 hU
