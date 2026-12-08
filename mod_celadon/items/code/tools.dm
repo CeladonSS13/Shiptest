@@ -238,6 +238,13 @@
 /obj/item/healthanalyzer/advanced
 	ranged_scan_distance = 15
 
+//  Пре атак игнорирует прочие просьбы, что даёт возможность кликать сканером даже по неподходящим местам. Пример - по точке на теле где операция.
+/obj/item/healthanalyzer/pre_attack(atom/A, mob/living/user, params)
+	if(isliving(A))
+		afterattack(A, user, TRUE, params)
+		return TRUE
+	return ..()
+
 /obj/item/healthanalyzer/afterattack(mob/living/M, mob/living/carbon/human/user, adjacent, params)
 	. = ..()
 	if(adjacent || !ranged_scan_distance)
@@ -247,7 +254,7 @@
 	if(can_see(user, M, ranged_scan_distance))
 		user.changeNext_move(CLICK_CD_RANGE)
 		M.Beam(user, icon_state = "medbeam", time = 5, beam_color = "#9ce")
-		attack(M, user)
+		afterattack(M, user, TRUE, params) // [/CELADON-EDIT] - пре атак игнорирует прочие просьбы, в том числе просьбу о чеке дальности в базового
 		return
 
 // MARK: Bluespace-RPD
