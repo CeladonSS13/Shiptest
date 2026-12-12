@@ -74,6 +74,21 @@ const setupApp = () => {
   // Dispatch incoming messages as store actions
   Byond.subscribe((type, payload) => store.dispatch({ type, payload }));
 
+  // [/CELADON-EDIT] - попытка взять размерчик из живущего чата, вместо гаданий
+  // [/CELADON-ADD]
+  Byond.winget('output').then((output) => {
+    Byond.winset('browseroutput', {
+      'is-visible': true,
+      'is-disabled': false,
+      'pos': '0x0',
+      'size': output.size,
+    });
+    Byond.winset('output', {
+      'is-visible': false,
+    });
+  });
+  // [/CELADON-REMOVE]
+/*
   // Unhide the panel
   Byond.winset('output', {
     'is-visible': false,
@@ -91,6 +106,8 @@ const setupApp = () => {
       'size': output.size,
     });
   });
+*/
+  // [/CELADON-EDIT]
 
   // Enable hot module reloading
   if (module.hot) {
