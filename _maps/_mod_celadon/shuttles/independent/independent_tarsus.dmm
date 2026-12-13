@@ -104,6 +104,14 @@
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 1
 	},
+/obj/structure/extinguisher_cabinet/directional/north{
+	pixel_y = 27;
+	pixel_x = 4
+	},
+/obj/machinery/firealarm/directional/north{
+	pixel_x = -8;
+	pixel_y = 36
+	},
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "dH" = (
@@ -2814,13 +2822,6 @@
 "Yr" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
-/obj/structure/extinguisher_cabinet/directional/south{
-	pixel_x = -3
-	},
-/obj/machinery/firealarm/directional/south{
-	pixel_x = 8;
-	pixel_y = -30
-	},
 /obj/effect/turf_decal/spline/fancy/transparent/blue{
 	dir = 4
 	},
