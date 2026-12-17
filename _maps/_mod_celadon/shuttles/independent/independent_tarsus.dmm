@@ -2289,11 +2289,12 @@
 	pixel_x = 7
 	},
 /obj/item/bot_assembly/hygienebot{
-	pixel_x = -27
+	pixel_x = -32;
+	pixel_y = -6
 	},
 /obj/item/assembly/prox_sensor{
-	pixel_y = -1;
-	pixel_x = -38
+	pixel_y = -6;
+	pixel_x = -28
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/science)
@@ -2394,10 +2395,6 @@
 	},
 /turf/open/floor/plating,
 /area/ship/medical)
-"Qj" = (
-/obj/machinery/door/firedoor/border_only,
-/turf/closed/wall/mineral/plastitanium,
-/area/ship/engineering/electrical)
 "Qk" = (
 /obj/effect/turf_decal/borderfloorblack{
 	dir = 1
@@ -3154,7 +3151,7 @@ Mk
 JU
 FY
 eO
-Qj
+LH
 fX
 rU
 CC
