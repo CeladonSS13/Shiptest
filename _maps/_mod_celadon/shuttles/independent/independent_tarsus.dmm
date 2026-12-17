@@ -301,7 +301,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating,
-/area/ship/hallway/starboard)
+/area/ship/cargo)
 "gq" = (
 /obj/structure/closet/secure_closet/armorycage{
 	req_access = null
@@ -1029,7 +1029,7 @@
 /obj/structure/catwalk/over/plated_catwalk,
 /obj/machinery/door/airlock/hatch{
 	dir = 4;
-	name = "Cargo Access"
+	name = "Cargo Bay"
 	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 8
@@ -1038,7 +1038,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating,
-/area/ship/hallway/starboard)
+/area/ship/cargo)
 "ug" = (
 /obj/effect/turf_decal/borderfloor,
 /turf/open/floor/plasteel,
@@ -1610,9 +1610,6 @@
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
-"CR" = (
-/turf/closed/wall/mineral/plastitanium/nodiagonal,
-/area/ship/hallway/starboard)
 "Db" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/light/floor,
@@ -3353,7 +3350,7 @@ aD
 aD
 ub
 gm
-CR
+Jg
 hp
 hp
 hp
