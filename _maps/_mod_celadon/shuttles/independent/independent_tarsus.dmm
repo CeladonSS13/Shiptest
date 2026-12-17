@@ -90,9 +90,6 @@
 /obj/effect/turf_decal/industrial/outline/orange,
 /turf/open/floor/plasteel/dark,
 /area/ship/cargo)
-"dk" = (
-/turf/closed/wall/mineral/plastitanium,
-/area/ship/hallway/starboard)
 "dC" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
@@ -381,7 +378,8 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/hatch{
-	dir = 4
+	dir = 4;
+	name = "Dormitories"
 	},
 /turf/open/floor/plasteel,
 /area/ship/crew/dorm)
@@ -541,7 +539,6 @@
 	name = "Crew Quarters"
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
-/obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/firedoor/border_only{
 	dir = 1
 	},
@@ -711,7 +708,7 @@
 	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
-/area/ship/hallway/port)
+/area/ship/engineering/engines/port)
 "pr" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -1380,7 +1377,9 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/port)
 "Ax" = (
-/obj/machinery/door/airlock/external/glass,
+/obj/machinery/door/airlock/external/glass{
+	name = "internal airlock"
+	},
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 1
 	},
@@ -1821,7 +1820,7 @@
 	},
 /obj/structure/catwalk/over/plated_catwalk,
 /obj/machinery/door/airlock/medical/glass{
-	name = "Medbay"
+	name = "Infirmary"
 	},
 /obj/machinery/door/firedoor/border_only{
 	dir = 1
@@ -1866,7 +1865,7 @@
 	},
 /obj/structure/catwalk/over/plated_catwalk,
 /obj/machinery/door/airlock/research/glass{
-	name = "Research and Robotics"
+	name = "Science Lab"
 	},
 /obj/machinery/door/firedoor/border_only,
 /obj/machinery/door/firedoor/border_only{
@@ -2443,7 +2442,7 @@
 	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
-/area/ship/hallway/starboard)
+/area/ship/engineering/engines/starboard)
 "Rj" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
@@ -3167,8 +3166,8 @@ Wi
 Wi
 Wi
 Wi
-mB
-mB
+Wi
+Wi
 pn
 nR
 nR
@@ -3178,8 +3177,8 @@ nR
 nR
 nR
 Rc
-dk
-dk
+EC
+EC
 EC
 EC
 EC
