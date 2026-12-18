@@ -3,12 +3,12 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/ship/crew)
 "bm" = (
-/obj/machinery/computer/security/telescreen/directional/south,
-/obj/machinery/computer/crew{
-	dir = 1
-	},
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
+	},
+/obj/item/radio/intercom/directional/south,
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
@@ -101,13 +101,13 @@
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 1
 	},
+/obj/machinery/firealarm/directional/north{
+	pixel_x = -6;
+	pixel_y = 36
+	},
 /obj/structure/extinguisher_cabinet/directional/north{
 	pixel_y = 27;
-	pixel_x = 4
-	},
-/obj/machinery/firealarm/directional/north{
-	pixel_x = -8;
-	pixel_y = 36
+	pixel_x = 6
 	},
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
@@ -520,13 +520,14 @@
 /obj/effect/turf_decal/borderfloorblack{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet/directional/north{
-	pixel_y = 27
-	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/machinery/firealarm/directional/north{
-	pixel_x = 8;
+	pixel_x = -6;
 	pixel_y = 36
+	},
+/obj/structure/extinguisher_cabinet/directional/north{
+	pixel_y = 27;
+	pixel_x = 6
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/cargo)
@@ -773,7 +774,7 @@
 "qd" = (
 /obj/machinery/washing_machine{
 	pixel_x = -1;
-	pixel_y = 20;
+	pixel_y = 13;
 	should_we_be_dense = 0;
 	density = 0
 	},
@@ -813,11 +814,13 @@
 /turf/open/floor/plating,
 /area/ship/engineering/engines/port)
 "qZ" = (
-/obj/structure/table/reinforced,
-/obj/machinery/jukebox/boombox,
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
 	},
+/obj/machinery/computer/crew{
+	dir = 8
+	},
+/obj/machinery/computer/security/telescreen/directional/east,
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "rf" = (
@@ -1247,10 +1250,11 @@
 	dir = 4
 	},
 /obj/structure/extinguisher_cabinet/directional/north{
-	pixel_y = 27
+	pixel_y = 27;
+	pixel_x = 6
 	},
 /obj/machinery/firealarm/directional/north{
-	pixel_x = 8;
+	pixel_x = -6;
 	pixel_y = 36
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
@@ -1597,7 +1601,9 @@
 /obj/effect/turf_decal/spline/fancy/opaque/nsorange/corner{
 	dir = 8
 	},
-/obj/structure/closet/firecloset/full,
+/obj/structure/closet/firecloset/full{
+	anchored = 1
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/starboard)
 "CH" = (
@@ -1891,10 +1897,10 @@
 /area/ship/engineering/engines/starboard)
 "II" = (
 /obj/structure/table/reinforced,
-/obj/machinery/fax/indie,
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 9
 	},
+/obj/machinery/jukebox/boombox,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "IN" = (
@@ -1904,7 +1910,9 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/item/radio/intercom/directional/north,
+/obj/item/radio/intercom/directional/north{
+	pixel_x = 2
+	},
 /obj/machinery/firealarm/directional/north{
 	pixel_x = -13
 	},
@@ -2009,12 +2017,11 @@
 /turf/open/floor/plating,
 /area/ship/engineering/engines/starboard)
 "Ke" = (
-/obj/structure/table/reinforced,
-/obj/item/storage/toolbox/emergency{
-	pixel_x = -4
-	},
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 6
+	},
+/obj/machinery/modular_computer/console/preset/command{
+	dir = 8
 	},
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
@@ -2086,10 +2093,10 @@
 /area/ship/crew)
 "KU" = (
 /obj/machinery/light/floor,
-/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 8
 	},
+/obj/item/radio/intercom/wideband/directional/west,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "La" = (
@@ -2245,12 +2252,11 @@
 /turf/open/floor/carpet/blue,
 /area/ship/bridge)
 "MJ" = (
-/obj/machinery/modular_computer/console/preset/command{
-	dir = 8
-	},
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 5
 	},
+/obj/structure/table/reinforced,
+/obj/machinery/fax/indie,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "Nd" = (
@@ -2596,7 +2602,8 @@
 	pixel_y = 26;
 	pixel_x = -4;
 	specialfunctions = 4;
-	normaldoorcontrol = 1
+	normaldoorcontrol = 1;
+	name = "Privacy"
 	},
 /turf/open/floor/plasteel,
 /area/ship/crew)
@@ -2709,7 +2716,6 @@
 /area/ship/medical)
 "UH" = (
 /obj/machinery/holopad/emergency/command,
-/obj/item/radio/intercom/wideband/directional/west,
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 8
 	},
