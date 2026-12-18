@@ -35,10 +35,13 @@
 
 	return TRUE
 
+// [/CELADON-EDIT] - убираем накрутку голосов, чтобы не было возможности накрутить победу за эвак через бездействие игроков. Демокраси хэс лэнд
+/*
 /datum/vote/transfer_vote/get_vote_result()
 	choices[CHOICE_TRANSFER] += round(TRANSFER_FACTOR)
 
 	return ..()
+*/
 
 // /datum/vote/transfer_vote/get_winner_text(list/all_winners, real_winner, list/non_voters)		// Теперь только честные голосования
 // 	. = ..()
