@@ -300,11 +300,10 @@ SUBSYSTEM_DEF(statpanels)
 	var/client/parent
 	/// Are we currently tracking a turf?
 	var/actively_tracking = FALSE
-	// [/CELADON-EDIT] - переменные для упрощения листинга. Конкретно - отслеживания Что туда пришло и Что оттуда ушло
-	// [/CELADON-ADD]
+	// [/CELADON-ADD] - переменные для упрощения листинга. Конкретно - отслеживания Что туда пришло и Что оттуда ушло
 	var/turf/tracked_turf
 	var/refresh_queued = FALSE
-	// [/CELADON-EDIT]
+	// [/CELADON-ADD]
 
 /datum/object_window_info/New(client/parent)
 	. = ..()
@@ -356,22 +355,20 @@ SUBSYSTEM_DEF(statpanels)
 	)
 	AddComponent(/datum/component/connect_mob_behalf, parent, connections)
 	actively_tracking = TRUE
-	// [/CELADON-EDIT] - при листинге подписываемся на обнову. Пришло/ушло что-то? У нас это сразу появится, а не по таймеру, тк стоит сигнал хэндлер
-	// [/CELADON-ADD]
+	// [CELADON-ADD] - при листинге подписываемся на обнову. Пришло/ушло что-то? У нас это сразу появится, а не по таймеру, тк стоит сигнал хэндлер
 	var/turf/listed = parent.mob?.listed_turf
 	if(listed)
 		tracked_turf = listed
 		RegisterSignal(listed, list(COMSIG_ATOM_ENTERED, COMSIG_ATOM_EXITED), PROC_REF(on_listed_turf_changed))
-	// [/CELADON-EDIT]
+	// [/CELADON-ADD]
 
 /datum/object_window_info/proc/stop_turf_tracking()
 	qdel(GetComponent(/datum/component/connect_mob_behalf))
-	// [/CELADON-EDIT] - отключение от опроса, #антиутечкапамяти
-	// [/CELADON-ADD]
+	// [CELADON-ADD] - отключение от опроса, #антиутечкапамяти
 	if(tracked_turf)
 		UnregisterSignal(tracked_turf, list(COMSIG_ATOM_ENTERED, COMSIG_ATOM_EXITED))
 		tracked_turf = null
-	// [/CELADON-EDIT]
+	// [/CELADON-ADD]
 	actively_tracking = FALSE
 
 /datum/object_window_info/proc/on_mob_move(mob/source)
@@ -405,8 +402,7 @@ SUBSYSTEM_DEF(statpanels)
 		client.stat_panel.send_message("remove_listedturf")
 		client.obj_window.stop_turf_tracking()
 
-// [/CELADON-EDIT] - доп процедуры для листинга
-// [/CELADON-ADD]
+// [CELADON-ADD] - доп процедуры для листинга
 /datum/object_window_info/proc/on_listed_turf_changed(datum/source)
 	SIGNAL_HANDLER
 	if(refresh_queued)
@@ -422,4 +418,4 @@ SUBSYSTEM_DEF(statpanels)
 	if(parent.stat_tab != target_mob.listed_turf.name)
 		return
 	SSstatpanels.set_turf_examine_tab(parent, target_mob)
-// [/CELADON-EDIT]
+// [/CELADON-ADD]

@@ -75,7 +75,7 @@ function createStatusTab(name) {
 	menu.appendChild(B);
 	SendTabToByond(name);
 	under_menu.style.height = menu.clientHeight + 'px';
-	B.className = (name == current_tab) ? "button active" : "button"; // [/CELADON-ADD] - запоминает текущий таб чтоб при крашах не слетать. Здесь про кнопку, чтоб она не стала un'активной
+	B.className = (name == current_tab) ? "button active" : "button"; // [CELADON-ADD] - запоминает текущий таб чтоб при крашах не слетать. Здесь про кнопку, чтоб она не стала un'активной
 }
 
 function removeStatusTab(name) {
@@ -244,7 +244,7 @@ function tab_change(tab) {
 	if (document.getElementById(current_tab))
 		document.getElementById(current_tab).className = "button"; // disable active on last button
 	current_tab = tab;
-	try { localStorage.setItem('sb_tab', tab); } catch (e) {} // [/CELADON-ADD] - тоже для таба. уже сейв именно таба в локал
+	try { localStorage.setItem('sb_tab', tab); } catch (e) {} // [CELADON-ADD] - тоже для таба. уже сейв именно таба в локал
 	set_byond_tab(tab);
 	if (document.getElementById(tab))
 		document.getElementById(tab).className = "button active"; // make current button active
@@ -428,15 +428,11 @@ function iconError(e) {
 	}
 	setTimeout(function () {
 		var node = e.target;
-		var current_attempts = Number(node.getAttribute("data-attempts")) || 0;// [/CELADON-ADD] - без ; нарушение
+		var current_attempts = Number(node.getAttribute("data-attempts")) || 0; // [CELADON-ADD] - без ; нарушение
 		if (current_attempts > imageRetryLimit) {
 			return;
 		}
-		// [/CELADON-EDIT] - чуть подредачил механизм. Теперь она листинг не крашит статпанель, если не успел загрузить icon
-		// [/CELADON-ADD]
-		node.setAttribute("data-attempts", current_attempts + 1);
-		node.src = node.src.split('#')[0] + '#' + current_attempts;
-		// [/CELADON-REMOVE]
+		// [CELADON-EDIT] - чуть подредачил механизм. Теперь она листинг не крашит статпанель, если не успел загрузить icon
 		/*
 		var src = node.src;
 		node.src = null;
@@ -444,6 +440,8 @@ function iconError(e) {
 		node.setAttribute("data-attempts", current_attempts + 1)
 		draw_listedturf();
 		*/
+		node.setAttribute("data-attempts", current_attempts + 1);
+		node.src = node.src.split('#')[0] + '#' + current_attempts;
 		// [/CELADON-EDIT]
 	}, imageRetryDelay);
 }
@@ -718,7 +716,7 @@ function draw_verbs(cat) {
 }
 
 function set_theme(which) {
-	try { localStorage.setItem('sb_theme', which); } catch (e) {} // [/CELADON-ADD] - для верхней части топика(статпанель), теперь определенно брать тему из локалстораджа, а не белую. Это на случай краша или перезагрузки
+	try { localStorage.setItem('sb_theme', which); } catch (e) {} // [CELADON-ADD] - для верхней части топика (статпанель), теперь определенно брать тему из локалстораджа, а не белую. Это на случай краша или перезагрузки
 	if (which == "light") {
 		document.body.className = "";
 		set_style_sheet("browserOutput_white");
@@ -807,13 +805,12 @@ function init_spells() {
 
 document.addEventListener("mouseup", restoreFocus);
 document.addEventListener("keyup", restoreFocus);
-// [/CELADON-EDIT] - пытаемся сохранить и применить темку
-// [/CELADON-ADD]
+// [CELADON-ADD] - пытаемся сохранить и применить темку
 try {
 	var saved_theme = localStorage.getItem('sb_theme');
 	if (saved_theme) set_theme(saved_theme);
 } catch (e) {}
-// [/CELADON-EDIT]
+// [/CELADON-ADD]
 
 if (!current_tab) {
 	addPermanentTab("Status");
@@ -875,15 +872,14 @@ Byond.subscribeTo('init_verbs', function (payload) {
 			draw_verbs(current_tab);
 		}
 	}
-	// [/CELADON-EDIT] - при крашах, теперь мы не летим в статус, а пытаемся поставить текущую вкладку. Ну, если нет, то увы, статус
-	// [/CELADON-ADD]
+	// [CELADON-ADD] - при крашах, теперь мы не летим в статус, а пытаемся поставить текущую вкладку. Ну, если нет, то увы, статус
 	try {
 	var saved_tab = localStorage.getItem('sb_tab');
 	if (saved_tab && saved_tab != current_tab && verb_tabs.includes(saved_tab)) {
 		tab_change(saved_tab);
 	}
 	} catch (e) {}
-	// [/CELADON-EDIT]
+	// [/CELADON-ADD]
 	SendTabsToByond();
 });
 
