@@ -172,6 +172,7 @@
 
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
+		var/first_open = FALSE	// [/CELADON-ADD] храним инфу о первой итерации
 		var/user_ref = REF(user)
 		var/is_living = isliving(user)
 		// Ghosts shouldn't count towards concurrent users, which produces
@@ -184,6 +185,7 @@
 			use_power(active_power_usage)
 		// Register map objects
 		if(current_ship)
+			first_open = !(current_ship.token.map_name in user.client.screen_maps)	// [/CELADON-ADD] проверка на первый раз, ибо в первый конект к консоли генерится карта и дальше неизменна
 			user.client.register_map_obj(current_ship.token.cam_screen)
 			user.client.register_map_obj(current_ship.token.cam_plane_master)
 			user.client.register_map_obj(current_ship.token.cam_background)
@@ -192,6 +194,13 @@
 		// Open UI
 		ui = new(user, src, "HelmConsole", name)
 		ui.open()
+// [/CELADON-EDIT] - если это первый раз, пишем что нужно ресетнуть карту
+// [/CELADON-ADD]
+		if(first_open)
+			user.client.pending_map_nudge = TRUE
+
+/client/var/pending_map_nudge = FALSE
+// [/CELADON-EDIT]
 
 /obj/machinery/computer/helm/ui_data(mob/user)
 	. = list()
@@ -321,6 +330,14 @@
 
 /obj/machinery/computer/helm/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
+	// [/CELADON-EDIT] здесь как раз просим ресетнуть карту
+	// [/CELADON-ADD]
+	if(action == "map_mounted")
+		if(usr.client?.pending_map_nudge && current_ship?.token)
+			usr.client.pending_map_nudge = FALSE
+			current_ship.token.force_screen_refresh()
+		return TRUE
+	// [/CELADON-EDIT]
 	if(.)
 		return
 	if(viewer)
