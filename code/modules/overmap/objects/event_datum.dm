@@ -521,7 +521,6 @@ if(!COOLDOWN_FINISHED(S, event_cooldown))
 	return ..()
 // [/CELADON-ADD]
 
-
 /datum/overmap/event/wormhole/alter_token_appearance()
 	token.color = "#6d80c7"
 	token.light_color = "#6d80c7"
