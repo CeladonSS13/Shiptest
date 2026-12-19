@@ -13,6 +13,8 @@
 	var/broken = FALSE
 	var/initialized_at
 
+	var/initialize_attempts = 0 // [/CELADON-ADD] - счётчик попыток, нужен дальше
+
 /datum/tgui_panel/New(client/client, id)
 	src.client = client
 	window = new(client, id)
@@ -59,7 +61,16 @@
  * Called when initialization has timed out.
  */
 /datum/tgui_panel/proc/on_initialize_timed_out()
-	// Currently does nothing but sending a message to old chat.
+	// [/CELADON-EDIT] чирикаем попытками и пытемся починить ручками
+	// [/CELADON-ADD]
+	if(!client || QDELETED(client) || window.is_ready())
+		return
+	if(initialize_attempts < 3)
+		initialize_attempts++
+		winset(client, "browseroutput", "is-disabled=0;is-visible=1")
+		initialize(force = TRUE)
+		return
+	// [/CELADON-EDIT]
 	SEND_TEXT(client, "<span class=\"userdanger\">Failed to load fancy chat, reverting to old chat. Certain features won't work.</span>")
 
 /**
@@ -69,6 +80,7 @@
  */
 /datum/tgui_panel/proc/on_message(type, payload)
 	if(type == "ready")
+		initialize_attempts = 0 	// [/CELADON-ADD] - счётчик минус
 		broken = FALSE
 		window.send_message("update", list(
 			"config" = list(
@@ -90,6 +102,12 @@
 	if(type == "telemetry")
 		analyze_telemetry(payload)
 		return TRUE
+	// [/CELADON-EDIT] увы
+	// [/CELADON-ADD]
+	if(type == "storageFallback")
+		log_tgui(client, "storage fallback: [payload["reason"]]", context = "tgui_panel")
+		return TRUE
+	// [/CELADON-EDIT]
 
 /**
  * public

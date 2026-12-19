@@ -478,6 +478,19 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 //DISCONNECT//
 //////////////
 
+// [/CELADON-EDIT] отладочный информейшен в чат.
+// Нужен чтобы понять одну из причин сломаного топика
+// [/CELADON-ADD]
+/client/verb/dbg_chat_state()
+	set name = "Dbg Chat State"
+	var/list/info = list()
+	info["browseroutput"] = winget(src, "browseroutput", "size;pos;is-visible;is-disabled")
+	info["output"] = winget(src, "output", "size;pos;is-visible;is-disabled")
+	info["outputwindow"] = winget(src, "outputwindow", "size")
+	info["ready"] = tgui_panel?.is_ready()
+	to_chat(src, json_encode(info))
+// [/CELADON-EDIT]
+
 /client/Del()
 	if(!gc_destroyed)
 		Destroy() //Clean up signals and timers.
