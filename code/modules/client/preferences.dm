@@ -1916,7 +1916,11 @@ GLOBAL_LIST_EMPTY(preferences_datums)
 			if((length(positive_quirks) < 1) && (balance < 0))
 				stack_trace("Client [user?.client?.ckey] has a negative balance without positive quirks.")
 				all_quirks_new = list()
-				alert(user, "Something went very wrong with your quirks, they have been reset.")
+				// [/CELADON-EDIT] Железное правило - ни Ини, Ни SS не должны спать
+				// alert(user, "Something went very wrong with your quirks, they have been reset.")
+				to_chat(user, span_userdanger("Something went very wrong with your quirks, they have been reset."))
+				// [/CELADON-EDIT]
+
 	if(change_type == "blacklist" || ((target_species.id == pref_species.id) && change_type == "species") || (change_type = "mood" && CONFIG_GET(flag/disable_human_mood)))
 		all_quirks = all_quirks_new
 		save_character()
