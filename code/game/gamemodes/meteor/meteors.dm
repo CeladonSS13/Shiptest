@@ -149,7 +149,7 @@ GLOBAL_LIST_INIT(meteorsC, list(/obj/effect/meteor/dust)) //for space dust event
 					SSexplosions.lowobj += A
 
 	//then, ram the turf if it still exists
-	if(T)
+	if(T && !isspaceturf(T)) // [CELADON-EDIT] - if(T) - Пустой космос пропускаем, он убивает процесс... но почему?
 		switch(hitpwr)
 			if(EXPLODE_DEVASTATE)
 				SSexplosions.highturf += T
