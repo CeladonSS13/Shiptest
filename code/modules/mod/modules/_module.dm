@@ -228,12 +228,8 @@
 /obj/item/mod/module/proc/on_special_click(mob/source, atom/target)
 	SIGNAL_HANDLER
 	// [/CELADON-EDIT] Железное правило - ни Ини, Ни SS не должны спать
-	// [/CELADON-ADD]
+	// on_select_use(target)
 	INVOKE_ASYNC(src, PROC_REF(on_select_use), target)
-	// [/CELADON-REMOVE]
-	/*
-	on_select_use(target)
-	*/
 	// [/CELADON-EDIT]
 	return COMSIG_MOB_CANCEL_CLICKON
 

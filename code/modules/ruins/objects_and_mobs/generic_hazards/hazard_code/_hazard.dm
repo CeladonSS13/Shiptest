@@ -144,12 +144,8 @@ evil 'code' that sets off the above procs. mappers beware!
 			no_effect = TRUE
 	if(!start && on && !no_effect)
 		// [/CELADON-EDIT] Железное правило - ни Ини, Ни SS не должны спать
-		// [/CELADON-ADD]
+		// do_random_effect()
 		INVOKE_ASYNC(src, PROC_REF(do_random_effect))
-		// [/CELADON-REMOVE]
-		/*
-		do_random_effect()
-		*/
 		// [/CELADON-EDIT]
 
 	var/delay = rand(random_min, random_max)
