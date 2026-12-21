@@ -84,14 +84,14 @@
 
 		if("purchase")
 			var/list/purchasing = params["cart"]
+			var/total_cost = text2num(params["total"])
 			var/area/current_area = get_area(src)
 			var/list/packs = list()
-			var/total_cost = 0
-			for(var/id in purchasing)
+			for(var/item in purchasing)
+				var/id = item["id"]
 				var/datum/supply_pack/pack = SSshuttle.supply_packs[text2path(id)]
 				if(pack)
 					packs += pack
-					total_cost += pack.cost
 
 			if(!length(packs) || !charge_account?.has_money(total_cost) || !istype(current_area))
 				message_cooldown = console_cooldown_feedback(src, "ERROR: Insufficent funds! Transaction canceled.", message_cooldown)
