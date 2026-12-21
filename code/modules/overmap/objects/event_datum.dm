@@ -364,7 +364,7 @@
 		if(i < zap_strike)
 			sleep(1 SECONDS)
 */
-if(!COOLDOWN_FINISHED(S, event_cooldown))
+	if(!COOLDOWN_FINISHED(S, event_cooldown))
 		return
 	if(!(locate(S) in get_nearby_overmap_objects()))
 		return
