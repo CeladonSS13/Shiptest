@@ -33,14 +33,24 @@ export const CargoCatalog = (props, context) => {
     ''
   );
 
-  const [cart, setCart] = useSharedState(context, 'cart', []); // теперь только id
+  const [cart, setCart] = useSharedState(context, 'cart', []); // [/CELADON-EDIT] - тееперь только id
 
   const allPacks = supplies.flatMap((s) => s.packs);
   const cartPacks = cart.map((id) => allPacks.find((p) => p.id === id)).filter(Boolean);
 
   const cartTotal = cartPacks.reduce((sum, p) => sum + (p.discountedcost || p.cost), 0);
-
+// [/CELADON-EDIT]
   const MAX_CART_ITEMS = 20;
+
+  // [/CELADON-REMOVE]
+/*
+  const cartTotal = cart.reduce(
+    (cartTotal, entry) =>
+      cartTotal + (entry.discountedcost ? entry.discountedcost : entry.cost),
+    0
+  );
+*/
+// [/CELADON-REMOVE]
 
   const activeSupply =
     activeSupplyName === 'search_results'
