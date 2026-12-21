@@ -78,7 +78,7 @@ export const CargoCatalog = (props, context) => {
               disabled={cart.length === 0 || cart.length > MAX_CART_ITEMS}
               onClick={() => {
                 act('purchase', {
-                  cart: cart,
+                  cart: cart, // [/CELADON-EDIT] - цену сам расчитает, иначе могут заорбузить
                 });
                 setCart([]);
               }}
@@ -91,7 +91,7 @@ export const CargoCatalog = (props, context) => {
         {cart.length !== 0 ? (
           <Collapsible title="Order Contents">
             <Table>
-              {cartPacks.map((pack, index) => {
+              {cartPacks.map((pack, index) => { // cart -> cartPacks
                 return (
                   <Table.Row key={index} className="candystripe">
                     <Table.Cell collapsing>
@@ -204,7 +204,7 @@ export const CargoCatalog = (props, context) => {
                         tooltip={pack.desc}
                         tooltipPosition="left"
                         disabled={cart.length >= MAX_CART_ITEMS}
-                        onClick={() => setCart(cart.concat(pack.id))}
+                        onClick={() => setCart(cart.concat(pack.id))} // [/CELADON-EDIT] pack -> pack.id
                       >
                         {formatMoney(
                           (self_paid && !pack.goody) || app_cost
