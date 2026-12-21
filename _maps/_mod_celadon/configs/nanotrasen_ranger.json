@@ -9,7 +9,7 @@
 	"sensor_range": 5,
 	"starting_funds": 3000,
 	"prefix": "NTBSV",
-	"faction": "/datum/faction/nt",
+	"faction": "/datum/faction/nanotrasen",
 	"tags": [
 		"Боевой",
 		"ИИ"
@@ -39,6 +39,10 @@
 		},
 		"LP Janitorial Specialist": {
 			"outfit": "/datum/outfit/job/cel/nanotrasen/janitor/lp",
+			"slots": 1
+		},
+		"N+S Logistics Specialist": {
+			"outfit": "/datum/outfit/job/cel/nanotrasen/miner/lp",
 			"slots": 1
 		}
 	}

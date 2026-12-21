@@ -101,7 +101,7 @@
 		update_appearance()
 
 
-	src.updateDialog()
+	//src.updateDialog()  // [/CELADON-REMOVE] - легаси метод, который вызывает ручной апдейт окна. Сейчас автоапдейт и так есть, а вот это force обновление всё ломает
 
 /obj/machinery/power/generator/process(seconds_per_tick)
 	//Setting this number higher just makes the change in power output slower, it doesnt actualy reduce power output cause **math**

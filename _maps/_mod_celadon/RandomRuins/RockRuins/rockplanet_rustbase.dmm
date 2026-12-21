@@ -397,7 +397,7 @@
 /obj/structure/lattice/catwalk,
 /obj/effect/decal/cleanable/greenglow,
 /obj/effect/decal/cleanable/dirt,
-/obj/item/clothing/gloves/color/latex/nitrile/evil,
+/obj/item/clothing/gloves/nitrile/evil,
 /obj/machinery/atmospherics/pipe/simple/brown/hidden/layer4,
 /turf/open/floor/plating,
 /area/ruin/rockplanet/rust_base/engine_two)
@@ -3232,7 +3232,9 @@
 "Hk" = (
 /obj/structure/table/reinforced,
 /obj/machinery/turretid/lethal{
-	id = "rustguns"
+	id = "rustguns";
+	pixel_x = 0;
+	pixel_y = 12
 	},
 /obj/effect/turf_decal/techfloor{
 	dir = 5
@@ -3539,10 +3541,10 @@
 /turf/open/floor/plating/rust,
 /area/ruin/rockplanet/rust_base/armory)
 "KX" = (
-/obj/item/storage/bottles/moonshine/sealed{
+/obj/item/storage/bottles/chemshine/sealed{
 	pixel_y = -8
 	},
-/obj/item/storage/bottles/moonshine/sealed{
+/obj/item/storage/bottles/chemshine/sealed{
 	pixel_y = 3
 	},
 /obj/effect/turf_decal/techfloor{

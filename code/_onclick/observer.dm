@@ -35,6 +35,7 @@
 		return
 	if(LAZYACCESS(modifiers, ALT_CLICK))
 		AltClickNoInteract(src, A)
+		src.checkPlayerPanel(A) // [CELADON-ADD] - Show Player Panel
 		return
 	if(LAZYACCESS(modifiers, CTRL_CLICK))
 		CtrlClickOn(A)
@@ -65,7 +66,7 @@
 	// [CELADON-EDIT] - OLD CODE:
 	/*
 	if(user.client && user.health_scan)
-		healthscan(user, src, 2, TRUE, TRUE)
+		healthscan(user, src, 3, TRUE, TRUE)
 	if(user.client && user.chem_scan)
 	*/
 	. = ..()

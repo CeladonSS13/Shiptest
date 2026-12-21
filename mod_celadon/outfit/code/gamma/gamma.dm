@@ -7,10 +7,10 @@
 /obj/item/clothing/head/helmet/riot/gamma_vision
 	name = "hardhat night vision gamma"
 	desc = "No data."
-	icon = 'mod_celadon/_storage_icons/icons/items/clothing/hard_suit/gammaerthead.dmi'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/hard_suit/overlay/gammaerthead.dmi'
-	icon_state = "gamma_vision"
-	item_state = "gamma_vision"
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/head/overlay/spacesuits_celadon.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/clothing/head/spacesuits_celadon.dmi'
+	icon_state = "hardsuit0-gamma"
+	item_state = "hardsuit0-gamma"
 	armor = list("melee" = 50, "bullet" = 50, "laser" = 30, "energy" = 25, "bomb" = 50, "bio" = 100, "fire" = 40, "acid" = 50, "wound" = 30)
 	min_cold_protection_temperature = SPACE_HELM_MIN_TEMP_PROTECT
 	clothing_flags = STOPSPRESSUREDAMAGE
@@ -31,8 +31,6 @@
 			flags_1 ^= visor_flags
 			flags_inv ^= visor_flags_inv
 			flags_cover ^= visor_flags_cover
-			icon_state = "[initial(icon_state)][up ? "up" : ""]"
-			item_state = "[initial(item_state)][up ? "up" : ""]"
 			to_chat(user, span_notice("[up ? alt_toggle_message : toggle_message] \the [src]."))
 
 			if(active)
@@ -56,11 +54,12 @@
 				var/mob/living/carbon/C = user
 				C.head_update(src, forced = 1)
 
+//this should probably be removed at some point
 /obj/item/clothing/head/helmet/space/hardsuit/security/gamma/white_squadron_rig
 	name = "white squadron rig helmet"
 	desc = "No data"
-	icon = 'mod_celadon/_storage_icons/icons/items/clothing/hard_suit/gammaerthead.dmi'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/hard_suit/overlay/gammaerthead.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/head/overlay/spacesuits_celadon.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/clothing/head/spacesuits_celadon.dmi'
 	icon_state = "hardsuit0-gamma"
 	item_state = "hardsuit1-gamma"
 	hardsuit_type = "gamma"
@@ -69,8 +68,8 @@
 /obj/item/clothing/suit/space/hardsuit/security/gamma/white_squadron_rig
 	name = "white squadron rig"
 	desc = "No data"
-	icon = 'mod_celadon/_storage_icons/icons/items/clothing/hard_suit/gammasuit.dmi'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/hard_suit/overlay/gammasuit.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/clothing/space_suit/overlay/spacesuits_celadon.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/clothing/space_suit/spacesuits_celadon.dmi'
 	icon_state = "white_squadron_rig"
 	item_state = "white_squadron_rig"
 	hardsuit_type = "gamma"

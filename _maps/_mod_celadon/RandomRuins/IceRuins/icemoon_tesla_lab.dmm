@@ -1860,7 +1860,7 @@
 /area/ruin/icemoon/tesla_lab/engineering)
 "hJ" = (
 /obj/structure/dresser,
-/obj/structure/sign/poster/official/no_erp{
+/obj/structure/sign/poster/nanotrasen/no_erp{
 	pixel_y = 30
 	},
 /obj/item/radio/intercom/directional/west{
@@ -3047,7 +3047,9 @@
 	density = 0
 	},
 /obj/machinery/turretid{
-	pixel_x = 26
+	pixel_x = 30;
+	dir = 8;
+	pixel_y = 0
 	},
 /turf/open/floor/wood/icemoon,
 /area/ruin/icemoon/tesla_lab/office)
@@ -5016,7 +5018,7 @@
 	pixel_x = 5;
 	pixel_y = 4
 	},
-/obj/item/clothing/gloves/color/latex{
+/obj/item/clothing/gloves/nitrile{
 	pixel_y = 3;
 	pixel_x = 9
 	},

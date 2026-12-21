@@ -60,8 +60,12 @@
 /datum/preferences/New(client/C)
 	..()
 	max_loadout_items = CONFIG_GET(number/max_loadout_items) // Standart - 10 points
+	if(!C)
+		return
 	spawn()
-		if(C.donator.donator_tier >= 2 || check_rights_for(C, R_ADMIN))
+		if(QDELETED(C))
+			return
+		if(C.donator?.donator_tier >= 2 || check_rights_for(C, R_ADMIN))
 			max_loadout_items += 3 // Tier 2 - 13 points
-		if(C.donator.donator_tier >= 3 || check_rights_for(C, R_ADMIN))
+		if(C.donator?.donator_tier >= 3 || check_rights_for(C, R_ADMIN))
 			max_loadout_items += 2 // Tier 3 - 15 points

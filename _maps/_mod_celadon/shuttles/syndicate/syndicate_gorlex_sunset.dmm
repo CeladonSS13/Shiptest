@@ -340,7 +340,7 @@
 /obj/item/clothing/glasses/hud/health/night,
 /obj/item/gps,
 /obj/structure/closet/wall/white/directional/south,
-/obj/item/clothing/gloves/color/latex/nitrile/evil,
+/obj/item/clothing/gloves/nitrile/evil,
 /obj/item/storage/box/bodybags{
 	pixel_x = -1
 	},
@@ -827,7 +827,7 @@
 /obj/item/clothing/glasses/meson/sunglasses,
 /obj/item/storage/belt/utility/syndicate,
 /obj/item/clothing/under/syndicate/gec/atmos_tech,
-/obj/item/clothing/gloves/color/red/insulated,
+/obj/item/clothing/gloves/insulated,
 /obj/item/clothing/head/hardhat/red{
 	name = "hard hat"
 	},
@@ -2178,14 +2178,15 @@
 	icon_state = "computer-right"
 	},
 /obj/machinery/turretid/ship{
-	pixel_x = 25;
+	pixel_x = 28;
 	id = "sunset_turret";
-	pixel_y = -4
+	pixel_y = -2;
+	dir = 8
 	},
 /obj/machinery/button/door{
 	dir = 8;
-	pixel_y = 7;
-	pixel_x = 22;
+	pixel_y = 12;
+	pixel_x = 19;
 	id = "1window";
 	name = "Bridge Shutters"
 	},

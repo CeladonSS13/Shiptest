@@ -38,7 +38,7 @@
 	pixel_y = -5
 	},
 /obj/item/storage/pouch/engi,
-/obj/item/clothing/gloves/color/yellow{
+/obj/item/clothing/gloves/insulated{
 	pixel_y = -8
 	},
 /obj/item/clothing/glasses/welding{
@@ -740,12 +740,16 @@
 /obj/structure/cable{
 	icon_state = "0-2"
 	},
-/obj/machinery/power/apc/auto_name/directional/west,
+/obj/machinery/power/apc/auto_name/directional/west{
+	pixel_x = -24;
+	pixel_y = -5
+	},
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/turretid/ship{
 	pixel_x = -28;
-	pixel_y = 17;
-	id = "vaq_grid"
+	pixel_y = 11;
+	id = "vaq_grid";
+	dir = 4
 	},
 /obj/effect/turf_decal/steeldecal/steel_decals_central7,
 /turf/open/floor/plasteel/dark,
@@ -2325,7 +2329,7 @@
 	dir = 4;
 	pixel_x = -8
 	},
-/obj/structure/sign/poster/contraband/inteq_nt{
+/obj/structure/sign/poster/contraband/inteq_nanotrasen{
 	pixel_y = 32;
 	layer = 2.809
 	},
@@ -2455,7 +2459,7 @@
 	pixel_x = 11;
 	pixel_y = 22
 	},
-/obj/structure/sign/poster/official/wtf_is_co2{
+/obj/structure/sign/poster/nanotrasen/wtf_is_co2{
 	pixel_y = 32;
 	pixel_x = -4
 	},
@@ -4878,7 +4882,7 @@
 	pixel_x = 2
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/sign/poster/official/safety_internals{
+/obj/structure/sign/poster/nanotrasen/safety_internals{
 	pixel_y = 32
 	},
 /turf/open/floor/plasteel/tech,
@@ -5927,7 +5931,7 @@
 	pixel_y = -8;
 	pixel_x = -5
 	},
-/obj/item/clothing/gloves/color/latex/nitrile/inteq{
+/obj/item/clothing/gloves/nitrile/inteq{
 	pixel_x = 5;
 	pixel_y = -10
 	},

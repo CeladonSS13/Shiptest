@@ -217,7 +217,7 @@
 	var/hairstyle
 	var/facial_hairstyle
 	var/skin_tone
-
+	var/hair_color // [CELADON-ADD] - Добавляем возможность заранее прописывать цвет волос мобам.
 	var/list/outfit_override
 
 /obj/effect/mob_spawn/human/Initialize(mapload, species)
@@ -252,9 +252,17 @@
 		// [CELADON-EDIT] - TAJARA - изменения базы
 		// H.facial_hairstyle = random_facial_hairstyle(H.gender) // CELADON-EDIT - ORIGINAL
 		H.facial_hairstyle = H.dna.species.random_facial_hairstyle(H.gender)
+	if(hair_color)
+		H.hair_color = hair_color
 		// [/CELADON-EDIT]
 	if(skin_tone)
-		H.skin_tone = skin_tone
+		// [CELADON-EDIT] - изменения skin_tone на кукле не отобразятся, так как цвета привязаны к частям тела (bodyparts).
+		// H.skin_tone = skin_tone
+		for(var/zone in H.bodyparts)
+			var/obj/item/bodypart/b = H.bodyparts[zone]
+			if(b)
+				b.skin_tone = skin_tone
+		// [/CELADON-EDIT]
 	else
 		H.skin_tone = random_skin_tone()
 	H.update_hair()
@@ -548,15 +556,15 @@
 		return
 	H.dna.add_mutation(STONER)
 
-/////////////////Officers+Nanotrasen Security//////////////////////
+/////////////////Officers+Makosso-Warra Security//////////////////////
 
 /obj/effect/mob_spawn/human/bridgeofficer
 	name = "Bridge Officer"
 	id_job = "Bridge Officer"
 	id_access_list = list(ACCESS_CENT_CAPTAIN)
-	outfit = /datum/outfit/nanotrasenbridgeofficercorpse
+	outfit = /datum/outfit/warrabridgeofficercorpse
 
-/datum/outfit/nanotrasenbridgeofficercorpse
+/datum/outfit/warrabridgeofficercorpse
 	name = "Bridge Officer Corpse"
 	ears = /obj/item/radio/headset/heads/head_of_personnel
 	uniform = /obj/item/clothing/under/rank/centcom/official
@@ -570,10 +578,10 @@
 	name = "Commander"
 	id_job = "Commander"
 	id_access_list = list(ACCESS_CENT_CAPTAIN, ACCESS_CENT_GENERAL, ACCESS_CENT_SPECOPS, ACCESS_CENT_MEDICAL, ACCESS_CENT_STORAGE)
-	outfit = /datum/outfit/nanotrasencommandercorpse
+	outfit = /datum/outfit/warracommandercorpse
 
-/datum/outfit/nanotrasencommandercorpse
-	name = "\improper Nanotrasen Private Security Commander"
+/datum/outfit/warracommandercorpse
+	name = "\improper Vigilitas Private Security Commander"
 	uniform = /obj/item/clothing/under/rank/centcom/commander
 	suit = /obj/item/clothing/suit/armor/vest/bulletproof
 	ears = /obj/item/radio/headset/heads/captain
@@ -585,31 +593,24 @@
 	r_pocket = /obj/item/lighter
 	id = /obj/item/card/id
 
-
-/obj/effect/mob_spawn/human/nanotrasensoldier
-	name = "\improper Nanotrasen LP Security Specialist"
-	id_job = "Private Security Force"
-	id_access_list = list(ACCESS_CENT_CAPTAIN, ACCESS_CENT_GENERAL, ACCESS_CENT_SPECOPS, ACCESS_CENT_MEDICAL, ACCESS_CENT_STORAGE, ACCESS_SECURITY, ACCESS_MECH_SECURITY)
-	outfit = /datum/outfit/job/nanotrasen/security/lp
-
 /obj/effect/mob_spawn/human/commander/alive
 	death = FALSE
 	roundstart = FALSE
-	mob_name = "\improper Nanotrasen Commander"
+	mob_name = "\improper Vigilitas Commander"
 	name = "sleeper"
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper"
-	short_desc = "You are a Nanotrasen Commander!"
+	short_desc = "You are a Vigilitas Commander!"
 
-/obj/effect/mob_spawn/human/nanotrasensoldier/alive
+/obj/effect/mob_spawn/human/warrasoldier/alive
 	death = FALSE
 	roundstart = FALSE
 	mob_name = "Private Security Officer"
 	name = "sleeper"
 	icon = 'icons/obj/machines/sleeper.dmi'
 	icon_state = "sleeper"
-	faction = "nanotrasenprivate"
-	short_desc = "You are a Nanotrasen Private Security Officer!"
+	faction = "warraprivate"
+	short_desc = "You are a Vigilitas Private Security Officer!"
 
 
 /////////////////Spooky Undead//////////////////////

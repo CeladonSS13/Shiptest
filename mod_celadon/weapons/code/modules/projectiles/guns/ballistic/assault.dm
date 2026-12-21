@@ -1,12 +1,12 @@
 /obj/item/gun/ballistic/automatic/assault/g36sh
 //Описание
-	name = "\improper G36-SH"
-	desc = "Solar Federation's elite assault rifle. This version is shortened. Originally developed on preUnited earth, the design was later picked by Scarborough, and modified by Solar Armories after Scarborough switched it's focus. Uses 5.56x45 rounds."
+	name = "\improper G36с"
+	desc = "An elite police carbine of the Solar Federation. A shortened version of the G36 designed for use in confined spaces. It is used by Solar Federation police units and special forces. It fires 5.56×45mm ammunition."
 //Иконки
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/48x32guns.dmi'
-	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_lefthand.dmi'
-	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_righthand.dmi'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/back.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/48x32.dmi'
+	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/lefthand.dmi'
+	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/righthand.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/onmob.dmi'
 	icon_state = "g36sh"
 	item_state = "g36sh"
 //Звуки
@@ -43,25 +43,13 @@
 
 NO_MAG_GUN_HELPER(automatic/assault/g36sh)
 
-/obj/item/gun/ballistic/automatic/assault/g36sh/inteq
-	name = "\improper G36m-SH"
-	desc = "A SolFed G36-SH, modified to IRMG standarts. Used by elite mercenaries. Uses 5.56x45."
-	icon_state = "g36shinteq"
-	item_state = "g36shinteq"
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/back.dmi'
-	manufacturer = MANUFACTURER_INTEQ
-	empty_indicator = TRUE
-	empty_alarm = TRUE
-	zoomable = TRUE
-NO_MAG_GUN_HELPER(automatic/assault/g36sh/inteq)
-
 /obj/item/gun/ballistic/automatic/assault/g36
 	name = "\improper G36"
-	desc = "Solar Federation's elite assault rifle. Originally developed on preUnited earth, the design was later picked by Scarborough, and modified by Solar Armories after Scarborough switched it's focus. Uses 5.56x45 rounds."
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/48x32guns.dmi'
-	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_lefthand.dmi'
-	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_righthand.dmi'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/back.dmi'
+	desc = "An elite assault rifle of the Solar Federation. Originally developed prior to the unification of Earth, this model was subsequently manufactured by Scarborough and later modified by Solar Arsenal after Scarborough shifted its field of operations. The model features composite materials and synthetic wood inserts. It uses 5.56×45mm ammunition."
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/48x32.dmi'
+	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/lefthand.dmi'
+	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/righthand.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/onmob.dmi'
 	fire_sound = 'mod_celadon/_storage_sounds/sound/gun/g36.ogg'
 	icon_state = "g36"
 	item_state = "g36"
@@ -92,12 +80,32 @@ NO_MAG_GUN_HELPER(automatic/assault/g36sh/inteq)
 	)
 NO_MAG_GUN_HELPER(automatic/assault/g36)
 
+
+/obj/item/gun/ballistic/automatic/assault/g36/black
+	icon_state = "g36_black"
+	item_state = "g36_black"
+	desc = "A rare, elite assault rifle. One of the early Scarborough models. It was designed prior to the unification of Earth but became obsolete after Solar Arsenal began producing an improved version. It features an integrated sight and uses 5.56x45mm ammunition."
+	zoom_amt = 4
+	manufacturer = MANUFACTURER_SCARBOROUGH
+	slot_available = list(
+		ATTACHMENT_SLOT_MUZZLE = 1,
+		ATTACHMENT_SLOT_RAIL = 1,
+	)
+
+	slot_offsets = list(
+		ATTACHMENT_SLOT_MUZZLE = list("x" = 46, "y" = 19),
+		ATTACHMENT_SLOT_RAIL   = list("x" = 33, "y" = 16),
+	)
+
 /obj/item/gun/ballistic/automatic/assault/g36/inteq
 	name = "\improper G36m"
-	desc = "A SolFed G36, modified to IRMG standarts. Used by elite mercenaries. Uses 5.56x45."
+	desc = "Elite InteQ assault rifle. It is a modification of the G36. It features an empty-magazine indicator and uses 5.56×45mm ammunition."
 	icon_state = "g36inteq"
 	item_state = "g36inteq"
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/back.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/inteq/48x32.dmi'
+	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/inteq/lefthand.dmi'
+	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/inteq/righthand.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/inteq/onmob.dmi'
 	manufacturer = MANUFACTURER_INTEQ
 	empty_indicator = TRUE
 	empty_alarm = TRUE
@@ -107,11 +115,11 @@ NO_MAG_GUN_HELPER(automatic/assault/g36/inteq)
 /obj/item/gun/ballistic/automatic/assault/morita1
 	name = "\improper Morita MK.I"
 	desc = "Стандартная пехотная автоматическая винтовка под калибр .308. Широко применяется армейскими корпусами в Союзе Человечества. Популярность в гражданских кругах заслужила после сьемок в фильме Starboat Troopes."
-	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_lefthand.dmi'
-	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_righthand.dmi'
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/48x32guns.dmi'
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/48x32.dmi'
+	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/lefthand.dmi'
+	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/righthand.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/solar_armories/onmob.dmi'
 	fire_sound = 'mod_celadon/_storage_sounds/sound/gun/morita1.ogg'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/back.dmi'
 	icon_state = "morita1"
 	item_state = "morita1"
 	spread = 3
@@ -134,19 +142,19 @@ NO_MAG_GUN_HELPER(automatic/assault/g36/inteq)
 	unique_reskin_changes_inhand = TRUE
 NO_MAG_GUN_HELPER(automatic/assault/morita1)
 
-// СВД 7.62x54mmR
+// СВД 8x50
 /obj/item/gun/ballistic/automatic/marksman/svd
-	name = "\improper SR-33 Dragunov sniper rifle"
-	desc = "A semiautomatic sniper rifle, famed for it's marksmanship, and is built from the ground up for it. Fires 7.62x54mmR rounds."
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/svd.dmi'
-	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/svd_lefthand.dmi'
-	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/svd_righthand.dmi'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/overlay/svd_onmob.dmi'
-	inhand_x_dimension = 64
-	inhand_y_dimension = 32
+	name = "\improper SR-33m Dragunov sniper rifle"
+	desc = "A semiautomatic sniper rifle, famed for it's marksmanship, and is built from the ground up for it. Fires 8x50mmR rounds."
+	icon =  'mod_celadon/_storage_icons/icons/items/weapons/guns/svd.dmi'
+	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/hunterspride/lefthand.dmi'
+	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/hunterspride/righthand.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/hunterspride/onmob.dmi'
+
 	zoomable = TRUE
-	zoom_amt = 6
-	zoom_out_amt = 1
+	zoom_amt = 8 //Long range, enough to see in front of you, but no tiles behind you.
+	zoom_out_amt = 5
+
 	fire_sound = "svd_fire"
 	icon_state = "svd"
 	item_state = "svd"
@@ -160,7 +168,7 @@ NO_MAG_GUN_HELPER(automatic/assault/morita1)
 		/obj/item/ammo_box/magazine/svd_rounds,
 	)
 
-	manufacturer = MANUFACTURER_NONE
+	manufacturer = MANUFACTURER_HUNTERSPRIDE
 
 	rack_sound = 'mod_celadon/_storage_sounds/sound/gun/svd/svd_cocked.ogg'
 
@@ -170,17 +178,24 @@ NO_MAG_GUN_HELPER(automatic/assault/morita1)
 	recoil = 0.01
 	recoil_unwielded = 4
 	wield_slowdown = 0.75
+
+	unique_reskin = list(\
+		"Wooden" = "svd",
+		"Carbon" = "svd_black",
+		)
+	unique_reskin_changes_inhand = TRUE
+
 NO_MAG_GUN_HELPER(automatic/marksman/svd)
 
-/obj/item/gun/ballistic/automatic/assault/cm82/solfed
+/obj/item/gun/ballistic/automatic/assault/cm82/elysium
 	name = "\improper Model 82 Carbine"
 	desc = "The standard Solarian assault rifle, somewhat outdated, but still accurate, reliable and easy to use. This version was manufactured in the Elysium Republic under license from the Solar Federation for the Elysium Brigade. Chambered in 5.56х42 mm."
-	icon = 'mod_celadon/_storage_icons/icons/items/weapons/48x32guns.dmi'
-	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_lefthand.dmi'
-	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/in_hands/guns_righthand.dmi'
-	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/back.dmi'
-	icon_state = "cm82_solfed"
-	item_state = "cm82_solfed"
+	icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/clip_solfed/48x32.dmi'
+	lefthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/clip_solfed/lefthand.dmi'
+	righthand_file = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/clip_solfed/righthand.dmi'
+	mob_overlay_icon = 'mod_celadon/_storage_icons/icons/items/weapons/guns/manufacturer/clip_solfed/onmob.dmi'
+	icon_state = "cm82_elysium"
+	item_state = "cm82_elysium"
 	unique_reskin = null
 	unique_reskin_changes_inhand = FALSE // убирает возможность их рескинить по альт-клику
-NO_MAG_GUN_HELPER(automatic/assault/cm82/solfed)
+NO_MAG_GUN_HELPER(automatic/assault/cm82/elysium)

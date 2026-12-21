@@ -32,7 +32,6 @@ export const MESSAGE_TYPE_LOOC = 'looc';
 export const MESSAGE_TYPE_ADMINPM = 'adminpm';
 export const MESSAGE_TYPE_COMBAT = 'combat';
 export const MESSAGE_TYPE_ADMINCHAT = 'adminchat';
-export const MESSAGE_TYPE_MENTORCHAT = 'mentorchat';
 export const MESSAGE_TYPE_PRAYER = 'prayer';
 export const MESSAGE_TYPE_EVENTCHAT = 'eventchat';
 export const MESSAGE_TYPE_ADMINLOG = 'adminlog';
@@ -60,8 +59,7 @@ export const MESSAGE_TYPES = [
     type: MESSAGE_TYPE_RADIO,
     name: 'Radio',
     description: 'All departments of radio messages',
-    selector:
-      '.alert, .minorannounce, .syndradio, .centcomradio, .aiprivradio, .emrgradio, .pirradio,  .clipradio, .irmgradio, .pgfradio, .cyradio, .ngrradio, .sunsradio, .ntradio, .radio, .deptradio, .binarysay, .newscaster, .resonate',
+    selector:'.alert, .minorannounce, .radio, .deptradio, .binarysay, .newscaster, .resonate, .clipradio, .pgfradio, .cyradio, .ngrradio, .centcomradio, .emrgradio, .aiprivradio, .widebandradio, .ntradio, .ntradio_long, .syndradio, .syndradio_long, .irmgradio, .irmgradio_long, .elysiumradio, .elysiumradio_long, .sunsradio, .sunsradio_long, .solfedradio, .solfedradio_long, .pirradio, .ramziradio, .voxradio',
   },
   {
     type: MESSAGE_TYPE_INFO,
@@ -118,13 +116,6 @@ export const MESSAGE_TYPES = [
     name: 'Admin Chat',
     description: 'ASAY messages',
     selector: '.admin_channel, .adminsay',
-    admin: true,
-  },
-  {
-    type: MESSAGE_TYPE_MENTORCHAT,
-    name: 'Mentor Chat',
-    description: 'MSAY messages',
-    selector: '.mentor, .mentoradmin',
     admin: true,
   },
   {

@@ -1190,7 +1190,7 @@
 	},
 /obj/machinery/power/smes/engineering,
 /obj/effect/turf_decal/industrial/hatch/yellow,
-/obj/structure/sign/poster/official/obey{
+/obj/structure/sign/poster/nanotrasen/obey{
 	pixel_x = -32
 	},
 /obj/structure/cable{
@@ -1459,11 +1459,6 @@
 	id = "jsyngear";
 	pixel_x = 26;
 	pixel_y = -4
-	},
-/obj/machinery/turretid{
-	pixel_x = 36;
-	pixel_y = 4;
-	id = "syndifort"
 	},
 /obj/machinery/button/door{
 	dir = 8;
@@ -1864,10 +1859,10 @@
 /obj/structure/closet/crate/freezer,
 /obj/item/food/pizzaslice/dank,
 /obj/item/food/pizzaslice/dank,
-/obj/item/storage/box/donkpockets/donkpocketteriyaki,
-/obj/item/storage/box/donkpockets,
-/obj/item/storage/box/donkpockets/donkpocketberry,
-/obj/effect/spawner/random/food_or_drink/donkpockets,
+/obj/item/storage/box/shoalpockets/shoalpocketteriyaki,
+/obj/item/storage/box/shoalpockets,
+/obj/item/storage/box/shoalpockets/shoalpocketberry,
+/obj/effect/spawner/random/food_or_drink/shoalpockets,
 /turf/open/floor/plating/jungleplanet,
 /area/ruin/jungle/syndifort{
 	light_on = 0
@@ -2240,17 +2235,6 @@
 /obj/machinery/autolathe,
 /turf/open/floor/plasteel/strongdark,
 /area/ruin/jungle/syndifort2{
-	light_on = 0
-	})
-"yx" = (
-/obj/structure/sign/donk{
-	pixel_y = 33
-	},
-/obj/machinery/light/colored/red{
-	dir = 1
-	},
-/turf/open/floor/plating/jungleplanet,
-/area/ruin/jungle/syndifort{
 	light_on = 0
 	})
 "yy" = (
@@ -3238,8 +3222,14 @@
 /area/ruin/jungle/syndifortshuttle)
 "Iv" = (
 /obj/structure/table/reinforced,
-/obj/item/binoculars,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/turretid{
+	id = "syndifort";
+	dir = 4;
+	pixel_x = -31;
+	pixel_y = 1
+	},
+/obj/item/binoculars,
 /turf/open/floor/mineral/plastitanium/red/jungle,
 /area/ruin/jungle/syndifort/jerry{
 	light_on = 0
@@ -7327,7 +7317,7 @@ eX
 hQ
 Ph
 vt
-yx
+uX
 jy
 lH
 vt

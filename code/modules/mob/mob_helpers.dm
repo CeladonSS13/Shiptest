@@ -339,6 +339,16 @@
 
 		a_intent = possible_a_intents[current_intent]
 
+
+	if (a_intent == INTENT_HARM)
+		var/obj/O = pulling
+		if (istype(O) && (O.density || O.drag_slowdown))
+			face_mouse = FALSE
+		else
+			face_mouse = TRUE
+	else
+		face_mouse = FALSE
+
 	if(hud_used && hud_used.action_intent)
 		hud_used.action_intent.icon_state = "[a_intent]"
 
@@ -518,7 +528,10 @@
 	if(!LAZYLEN(message))
 		stack_trace("Empty message")
 		return
-
+	// [CELADON-ADD] - Отключаем логирование сейлогов для мобов.
+	if(!client)
+		return
+	// [/CELADON-ADD]
 	// Cannot use the list as a map if the key is a number, so we stringify it (thank you BYOND)
 	var/smessage_type = num2text(message_type)
 

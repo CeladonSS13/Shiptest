@@ -1,5 +1,5 @@
 //DON'T FORGET TO CHANGE THE REFILL SIZE IF YOU CHANGE THE MACHINE'S CONTENTS!
-/obj/machinery/vending/clothing/nt
+/obj/machinery/vending/clothing/nanotrasen
 	name = "ClothesMate NT" //renamed to make the slogan rhyme
 	desc = "A vending machine for clothing for NT."
 	icon = 'mod_celadon/_storage_icons/icons/machinery/vending.dmi'
@@ -15,15 +15,9 @@
 		/obj/item/clothing/neck/cloak/nanotrasen/cape/command = 2,
 		/obj/item/clothing/neck/cloak/nanotrasen/cape/captain = 2,
 		/obj/item/clothing/head/nanotrasen/surgical/blue = 2,
-		/obj/item/clothing/head/caphat/nt = 2,
-		/obj/item/clothing/head/hopcap/nt = 2)
+		/obj/item/clothing/head/caphat/nanotrasen = 2,
+		/obj/item/clothing/head/hopcap/nanotrasen = 2)
 	premium = list(
-		/obj/item/clothing/under/rank/security/warden/nt/skirt = 2,
-		/obj/item/clothing/under/rank/command/nt = 2,
-		/obj/item/clothing/under/rank/command/nt/skirt = 2,
-		/obj/item/clothing/under/rank/security/brig_phys/nt/skirt = 2,
-		/obj/item/clothing/under/rank/security/officer/nt = 2,
-		/obj/item/clothing/under/rank/security/officer/nt/skirt = 2,
 		/obj/item/clothing/head/beret/dominia = 2,
 		/obj/item/clothing/head/beret/dominia/army = 2,
 		/obj/item/clothing/head/beret/dominia/consular = 2,
@@ -145,3 +139,51 @@
 	refill_canister = /obj/item/vending_refill/clothing
 	light_mask = "sakura-light-mask"
 	light_color = LIGHT_COLOR_PINK
+
+/obj/machinery/vending/security/marine/nanotrasen
+	icon = 'mod_celadon/_storage_icons/icons/machinery/vending.dmi'
+	icon_state = "nanotrasen-marine"
+	icon_deny = "nanotrasen-marine-deny"
+	light_mask = "nanotrasen-marine-mask"
+	icon_vend = "nanotrasen-marine-vend"
+	req_access = list(ACCESS_SECURITY)
+	products = list(
+		/obj/item/restraints/handcuffs = 10,
+		/obj/item/assembly/flash/handheld = 10,
+		/obj/item/flashlight/seclite = 10,
+
+		/obj/item/screwdriver = 5,
+		/obj/item/stock_parts/cell/gun = 10,
+		/obj/item/stock_parts/cell/gun/upgraded = 5,
+
+		/obj/item/grenade/c4 = 5,
+		/obj/item/grenade/frag = 5,
+		/obj/item/grenade/flashbang = 5,
+		/obj/item/grenade/barrier = 10,
+		)
+
+	voucher_items = list(
+		"SL AL-655 Assault Rifle" = /obj/item/gun/energy/e_gun/nanotrasen/hades,
+		"SL X-10 Energy Carbine" = /obj/item/gun/energy/e_gun/nanotrasen/patriot,
+		"SL X-36 Energy SMG" = /obj/item/gun/energy/e_gun/nanotrasen/discharger,
+		"SL X-49 Energy Shotgun" = /obj/item/gun/energy/e_gun/nanotrasen/chirasu,)
+
+/obj/machinery/vending/security
+	voucher_items = list(
+		"SL X-10 Energy Carbine" = /obj/item/gun/energy/e_gun/nanotrasen/patriot,
+		"SL X-36 Energy SMG" = /obj/item/gun/energy/e_gun/nanotrasen/discharger,
+		"SL X-49 Energy Shotgun" = /obj/item/gun/energy/e_gun/nanotrasen/chirasu,)
+
+/obj/machinery/vending/security/inteq
+	voucher_items = list(
+		"SL X-10 Energy Carbine" = /obj/item/gun/energy/e_gun/nanotrasen/patriot,
+		"VEC-04 Energy SMG" = /obj/item/gun/energy/e_gun/nanotrasen/discharger/inteq,
+		"VEC-07 Energy Shotgun" = /obj/item/gun/energy/e_gun/nanotrasen/chirasu/inteq,)
+
+/obj/machinery/vending/cigarette
+	product_slogans = "Космические сигареты — такой вкус, каким и должны обладать сигареты.;Лучше умереть, чем сменить марку.;Курите!;Не верьте докладам — курите уже сегодня!"
+	product_ads = "Наверное, не так уж и вредно!;Не верьте учёным!;Это полезно для вас!;Не бросайте курить, покупайте ещё!;Курите!;Никотиновый рай.;Лучшие сигареты со времён рождения Элизиума!;Отмеченные наградами сигареты."
+
+/obj/machinery/vending/cigarette/beach
+	product_ads = "Наверное, не так уж и вредно!;Трава поможет пережить времена без денег лучше, чем деньги помогут пережить времена без травы!;Это полезно для вас!"
+	product_slogans = "Включайся, настраивайся, выпадай из реальности!;Лучше жить благодаря химии!;Затягивайся!;Не забывай улыбаться и хранить песню в сердце!"

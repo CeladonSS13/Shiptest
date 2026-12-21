@@ -292,7 +292,7 @@
 
 /obj/item/storage/box/contractor/fulton_extraction
 	name = "Fulton Extraction Kit"
-	icon_state = "syndiebox"
+	icon_state = "dangerbox"
 	illustration = "writing_syndie"
 
 /obj/item/storage/box/contractor/fulton_extraction/PopulateContents()
@@ -437,7 +437,7 @@
 			else
 				D.adjust_money(-points_to_check)
 			priority_announce("One of your crew was captured by a rival organisation - we've needed to pay their ransom to bring them back. \
-							As is policy we've taken a portion of the station's funds to offset the overall cost.", null, 'sound/ai/attention.ogg', null, "Nanotrasen Asset Protection")
+							As is policy we've taken a portion of the station's funds to offset the overall cost.", null, 'sound/ai/attention.ogg', null, "Warra Asset Protection")
 			*/
 
 			sleep(30)

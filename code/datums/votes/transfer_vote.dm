@@ -36,7 +36,8 @@
 	return TRUE
 
 /datum/vote/transfer_vote/get_vote_result()
-	choices[CHOICE_TRANSFER] += round(TRANSFER_FACTOR)
+	if(length(GLOB.clients)) // [/CELADON-EDIT] - убираем накрутку голосов, чтобы не было возможности накрутить победу за эвак через бездействие игроков. Демокраси хэс лэнд
+		choices[CHOICE_TRANSFER] += round(TRANSFER_FACTOR)
 
 	return ..()
 

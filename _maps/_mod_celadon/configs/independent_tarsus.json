@@ -1,0 +1,48 @@
+{
+	"$schema": "https://raw.githubusercontent.com/CeladonSS13/Shiptest/beta-dev/_maps/_mod_celadon/ship_config_schema.json",
+	"map_name": "Tarsus-class Mining Refit",
+	"map_short_name": "Tarsus",
+	"description": "Tarsus - многофункциональный класс кораблей, в первую очередь предназначенные для длительных логистических, исследовательских и картографических миссий. Имея всё необходимое для длительного пребывания вдали от цивилизации, простую и легко обслуживаемую конструкцию, и уйму свободного места, корабли этого класса были приспособлены жителями фронтира для самых разных задач. Данная модификация являет собой логистическую перестройку, предназначенную для геодезических и добывающих работ с использованием тяжёлой техники, что потребовало некоторых жертв в плане мобильности судна.",
+	"map_path": "_maps/_mod_celadon/shuttles/independent/independent_tarsus.dmm",
+	"subshuttle": "Pebble",
+	"enabled": true,
+	"limit": 1,
+	"sensor_range": 4,
+	"prefix": "ESV",
+	"faction": "/datum/faction/independent",
+	"tags": [
+		"Шахтерский",
+		"Специализированный"
+	],
+	"namelists": [
+		"GENERAL",
+		"SPACE"
+	],
+	"job_slots": {
+		"Captain": {
+			"outfit": "/datum/outfit/job/cel/independent/captain",
+			"officer": true,
+			"slots": 1
+		},
+		"Roboticist": {
+			"outfit": "/datum/outfit/job/cel/independent/scientist",
+			"slots": 1
+		},
+		"Ship's Doctor": {
+			"outfit": "/datum/outfit/job/cel/independent/doctor",
+			"slots": 1
+		},
+		"Ship's Engineer": {
+			"outfit": "/datum/outfit/job/cel/independent/engineer",
+			"slots": 1
+		},
+		"Miner": {
+			"outfit": "/datum/outfit/job/cel/independent/miner",
+			"slots": 2
+		},
+		"Assistant": {
+			"outfit": "/datum/outfit/job/cel/independent/assistant",
+			"slots": 2
+		}
+	}
+}

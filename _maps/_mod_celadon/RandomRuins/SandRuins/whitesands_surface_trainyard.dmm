@@ -91,11 +91,11 @@
 /area/overmap_encounter/planetoid/sand/explored)
 "ax" = (
 /obj/structure/table,
-/obj/item/storage/bottles/moonshine{
+/obj/item/storage/bottles/chemshine{
 	pixel_y = 1;
 	pixel_x = -7
 	},
-/obj/item/storage/bottles/moonshine{
+/obj/item/storage/bottles/chemshine{
 	pixel_y = 8
 	},
 /obj/effect/turf_decal/borderfloorblack/corner,
@@ -577,7 +577,7 @@
 /obj/structure/closet/secure_closet{
 	icon_state = "eng_secure"
 	},
-/obj/item/clothing/under/rank/engineering/engineer/nt,
+/obj/item/clothing/under/rank/engineering/engineer,
 /obj/item/storage/belt/utility,
 /obj/item/clothing/suit/hazardvest,
 /obj/item/clothing/glasses/meson/engine,
@@ -1346,7 +1346,7 @@
 /obj/structure/closet/secure_closet{
 	icon_state = "eng_secure"
 	},
-/obj/item/clothing/under/rank/engineering/engineer/nt,
+/obj/item/clothing/under/rank/engineering/engineer,
 /obj/item/storage/belt/utility,
 /obj/item/storage/backpack/satchel/eng,
 /obj/item/clothing/glasses/meson/engine/tray,
@@ -2299,7 +2299,7 @@
 /obj/item/clothing/head/hardhat/hardliners{
 	name = "Cheef Engineer hard hat"
 	},
-/obj/item/clothing/gloves/color/yellow,
+/obj/item/clothing/gloves/insulated,
 /obj/item/clothing/mask/gas/atmos,
 /turf/open/floor/plasteel/darkbrownfull/darkbrown{
 	dir = 10
@@ -3926,11 +3926,6 @@
 	dir = 4
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/machinery/turretid/ship{
-	pixel_y = 38;
-	id = "haymaker";
-	pixel_x = 25
-	},
 /obj/item/radio/intercom/directional/north{
 	pixel_y = 62
 	},
@@ -4579,10 +4574,10 @@
 /obj/item/storage/box/ammo/a300{
 	pixel_y = -4
 	},
-/obj/item/storage/box/ammo/x762_54{
+/obj/item/storage/box/ammo/a8_50r{
 	pixel_y = 4
 	},
-/obj/item/storage/box/ammo/x762_54{
+/obj/item/storage/box/ammo/a8_50r{
 	pixel_y = -8
 	},
 /obj/structure/closet/crate/secure/weapon,
@@ -4688,7 +4683,7 @@
 "yw" = (
 /obj/machinery/fax/ruin,
 /obj/structure/table/reinforced,
-/obj/structure/sign/poster/official/moth/smokey{
+/obj/structure/sign/poster/nanotrasen/moth/smokey{
 	pixel_x = 31
 	},
 /turf/open/floor/plasteel/tech,
@@ -5966,7 +5961,7 @@
 /area/ruin/whitesands/trainyard/hangar)
 "EH" = (
 /obj/effect/turf_decal/siding/thinplating/dark,
-/obj/structure/sign/poster/retro/smile{
+/obj/structure/sign/poster/retro/nanotrasen/smile{
 	pixel_y = -32
 	},
 /turf/open/floor/plasteel/patterned/grid,
@@ -6171,7 +6166,13 @@
 /obj/machinery/button/door{
 	pixel_y = 26;
 	name = "Engine button";
-	id = "Tr_en_tr"
+	id = "Tr_en_tr";
+	pixel_x = 9
+	},
+/obj/machinery/turretid/ship{
+	id = "haymaker";
+	pixel_x = -5;
+	pixel_y = 30
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/whitesands/trainyard/train)
@@ -6251,7 +6252,7 @@
 /obj/structure/chair{
 	dir = 1
 	},
-/obj/structure/sign/poster/official/moth/meth{
+/obj/structure/sign/poster/nanotrasen/moth/meth{
 	pixel_x = -31
 	},
 /turf/open/floor/suns/dark,
@@ -6437,7 +6438,7 @@
 /area/ruin/whitesands/trainyard/checkpoint/storage)
 "GS" = (
 /obj/structure/table/reinforced,
-/obj/item/clothing/gloves/color/latex{
+/obj/item/clothing/gloves/nitrile{
 	pixel_y = 3;
 	pixel_x = 2
 	},
@@ -9267,7 +9268,7 @@
 	pixel_x = -8;
 	pixel_y = -6
 	},
-/obj/item/clothing/gloves/color/latex/nitrile/evil{
+/obj/item/clothing/gloves/nitrile/evil{
 	pixel_y = -3;
 	pixel_x = 5
 	},

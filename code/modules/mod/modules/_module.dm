@@ -220,14 +220,17 @@
 	if(mod.wearer.incapacitated(IGNORE_GRAB))
 		return FALSE
 	mod.wearer.face_atom(target)
-	if(!on_use())
+	if(!call(/obj/item/mod/module/proc/on_use)(src))
 		return FALSE
 	return TRUE
 
 /// Called when an activated module without a device is active and the user alt/middle-clicks
 /obj/item/mod/module/proc/on_special_click(mob/source, atom/target)
 	SIGNAL_HANDLER
-	on_select_use(target)
+	// [/CELADON-EDIT] Железное правило - ни Ини, Ни SS не должны спать
+	// on_select_use(target)
+	INVOKE_ASYNC(src, PROC_REF(on_select_use), target)
+	// [/CELADON-EDIT]
 	return COMSIG_MOB_CANCEL_CLICKON
 
 /// Called on the MODsuit's process

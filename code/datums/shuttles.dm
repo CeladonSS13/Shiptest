@@ -178,7 +178,7 @@
 		//retrieving our cache
 		var/line
 		var/list/cache
-		for(var/datum/grid_set/gset as() in cached_map.gridSets)
+		for(var/datum/grid_set/gset as anything in cached_map.gridSets)
 			if(gset.zcrd - 1 != z_offset) //Not our Z-level
 				continue
 			if((gset.ycrd - 1 < y_offset) || (gset.ycrd - length(gset.gridLines) > y_offset)) //Our y coord isn't in the bounds
@@ -194,7 +194,7 @@
 		//How many baseturfs were added to this turf by the mapload
 		var/baseturf_length
 		var/turf/P //Typecasted for the initial call
-		for(P as() in cache[1])
+		for(P as anything in cache[1])
 			if(ispath(P, /turf))
 				var/list/added_baseturfs = GLOB.created_baseturf_lists[initial(P.baseturfs)] //We can assume that our turf type will be included here because it was just generated in the mapload.
 				if(!islist(added_baseturfs))
@@ -405,12 +405,19 @@
 	faction = /datum/faction/clip
 	prefix = "CLSV"
 
-/datum/map_template/shuttle/subshuttles/ancon
-	file_name = "nanotrasen_ancon"
-	name = "Nanotrasen Ancon-class Command Ship"
+/datum/map_template/shuttle/subshuttles/glaucus
+	file_name = "minutemen_mira"
+	name = "Mira-class Pursuit Shuttle"
 	token_icon_state = "ship_tiny_generic"
-	faction = /datum/faction/nt
-	prefix = "NTSV"
+	faction = /datum/faction/clip
+	prefix = "CMSV"
+
+/datum/map_template/shuttle/subshuttles/ancon
+	file_name = "warra_ancon"
+	name = "Makosso-Warra Ancon-class Command Ship"
+	token_icon_state = "ship_tiny_generic"
+	faction = /datum/faction/warra
+	prefix = "MWSV"
 	name_categories = list("GENERAL", "SPACE")
 
 /datum/map_template/shuttle/subshuttles/frontiersmen_gut //i need to give this a better name at some point
@@ -459,16 +466,26 @@
 	prefix = "SV"
 
 /datum/map_template/shuttle/subshuttles/skink
-	file_name = "nanotrasen_skink"
+	file_name = "warra_skink"
 	name = "Skink-class Cargo Runner"
-	faction = /datum/faction/nt
+	faction = /datum/faction/warra
 	token_icon_state = "ship_tiny_generic"
-	prefix = "NTSV"
+	prefix = "MWSV"
+
+//technically
+/datum/map_template/shuttle/subshuttles/nimbus
+	file_name = "cybersun_nimbus"
+	name = "Nimbus-class Executive Courier"
+	faction = /datum/faction/syndicate/cybersun
+	prefix = "CSSV"
+	manufacturer = "ISF Spacecraft"
+	name_categories = list("NATURAL_AGGRESSIVE")
 
 /datum/map_template/shuttle/subshuttles/bambulance
 	file_name = "cybersun_bambulance"
 	name = "Gauze-class Ambulance Pod"
 	faction = /datum/faction/syndicate/cybersun
+	token_icon_state = "ship_tiny_generic"
 	prefix = "CSSV"
 
 /datum/map_template/shuttle/subshuttles/thunder
@@ -510,3 +527,9 @@
 	name = "June-class Dropship"
 	token_icon_state = "ship_tiny_generic"
 	prefix = "SV"
+
+/datum/map_template/shuttle/subshuttles/flail
+	file_name = "independent_flail"
+	name = "Flail-class Modified Boarder"
+	token_icon_state = "ship_tiny_generic"
+	prefix = "ISV"

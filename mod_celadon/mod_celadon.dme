@@ -9,6 +9,7 @@
 // --- MAINTENANCE --- //
 #include "_components/__components.dme"
 #include "emotes/_emotes.dme"
+#include "_interfaces/_interfaces.dme"
 #include "_storage_sounds/_storage_sounds.dme"
 #include "_storage_icons/_storage_icons.dme"
 #include "accents_add/_accents_add.dme"
@@ -24,14 +25,13 @@
 #include "map_expansion/_map_expansion.dme"
 #include "overmap/_overmap.dme"
 #include "qol/_qol.dme"
-#include "radio_syndicate/_radio_syndicate.dme"
 #include "subtler/_subtler.dme"
 #include "overload/_overload.dme"
 #include "clumsy_table/_clumsy_table.dme"
 #include "quirks/_quirks.dme"
 #include "wallets/_wallets.dme"
 #include "discord/_discord.dme"
-
+#include "machinery/machinery.dme"
 // --- SECRET --- //
 
 #if fexists("../+secret/__secret.dme") && !defined(DISABLE_SECRETS)
@@ -45,17 +45,17 @@
 #include "species_changes/_species_changes.dme"
 
 // --- SOUNDS --- //
-#include "lobby_celadon/_lobby_celadon.dme"
 
 // --- OBJECTS --- //
 #include "barsigns/_barsigns.dme"
 #include "boarding/_boarding.dme"
 #include "bongs/_bongs.dme"
-#include "celadon_old_syndicate_rigs/_celadon_old_syndicate_rigs.dme"
+#include "celadon_modsuits/celadon_modsuits.dme"
 #include "effects/_effects.dme"
 #include "elysiumpod/_elysiumpod.dme"
 #include "flora/_flora.dme"
 #include "food_and_drinks/_food_and_drinks.dme"
+#include "health_sensors/_health_sensors.dme"
 #include "items/_items.dme"
 #include "large_doors/_large_doors.dme"
 #include "mechas/_mechas.dme"
@@ -84,7 +84,6 @@
 #include "layer_shift/_layer_shift.dme"
 #include "layer_toggle/_layer_toggle.dme"
 #include "hoodies/_hoodies.dme"
-#include "celadon_modsuits/celadon_modsuits.dme"
 
 // --- MOBS --- //
 #include "drakeborgs/_drakeborgs.dme"
@@ -95,6 +94,7 @@
 // --- MISC --- //
 #include "ai_laws/_ai_laws.dme"
 #include "balance/_balance.dme"
+#include "commie_rev/_commie_rev.dme"
 #include "ethereal_fix/_ethereal_fix.dme"
 #include "fixes/_fixes.dme"
 #include "ipc_surgery/_ipc_surgery.dme"
@@ -111,7 +111,6 @@
 
 // --- RETURNS --- //
 #include "return_content_clowns/_return_content_clowns.dme"
-#include "return_content_quirks/_return_content_quirks.dme"
 #include "return_content_crusher_trophy/_return_content_crusher_trophy.dme"
 #include "return_content_ipc/_return_content_ipc.dme"
 #include "return_content_spawn/_return_content_spawn.dme"

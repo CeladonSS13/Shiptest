@@ -3,7 +3,7 @@
 /turf/closed/wall/mineral/titanium,
 /area/ship/bridge)
 "e" = (
-/obj/machinery/porta_turret/ship/nt/heavy{
+/obj/machinery/porta_turret/ship/nanotrasen/heavy{
 	dir = 9;
 	id = "ntrider"
 	},
@@ -53,9 +53,10 @@
 /area/ship/bridge)
 "m" = (
 /obj/machinery/turretid/ship{
-	pixel_y = 10;
+	pixel_y = 4;
 	id = "ntrider";
-	pixel_x = -2
+	pixel_x = 0;
+	dir = 1
 	},
 /turf/closed/wall/mineral/titanium,
 /area/ship/bridge)
@@ -70,7 +71,7 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/bridge)
 "u" = (
-/obj/machinery/porta_turret/ship/nt/heavy{
+/obj/machinery/porta_turret/ship/nanotrasen/heavy{
 	dir = 5;
 	id = "ntrider"
 	},
@@ -140,7 +141,7 @@
 /turf/open/floor/plasteel/lightdark,
 /area/ship/bridge)
 "B" = (
-/obj/machinery/porta_turret/ship/nt/heavy{
+/obj/machinery/porta_turret/ship/nanotrasen/heavy{
 	dir = 10;
 	id = "ntrider"
 	},
@@ -183,7 +184,7 @@
 	},
 /obj/item/storage/box/handcuffs,
 /obj/item/storage/box/bodybags,
-/obj/effect/turf_decal/trimline/opaque/ntblue,
+/obj/effect/turf_decal/trimline/opaque/nanotrasenblue,
 /obj/item/storage/firstaid,
 /obj/item/reagent_containers/hypospray/medipen/anti_rad,
 /obj/item/reagent_containers/hypospray/medipen/anti_rad,
@@ -255,14 +256,14 @@
 /turf/open/floor/plasteel/lightdark,
 /area/ship/bridge)
 "P" = (
-/obj/machinery/porta_turret/ship/nt/heavy{
+/obj/machinery/porta_turret/ship/nanotrasen/heavy{
 	dir = 6;
 	id = "ntrider"
 	},
 /turf/closed/wall/mineral/titanium,
 /area/ship/bridge)
 "Q" = (
-/obj/effect/turf_decal/trimline/opaque/ntblue,
+/obj/effect/turf_decal/trimline/opaque/nanotrasenblue,
 /turf/open/floor/plasteel/lightdark,
 /area/ship/bridge)
 "R" = (
