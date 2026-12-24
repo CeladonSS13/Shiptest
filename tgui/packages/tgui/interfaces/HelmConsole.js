@@ -2,7 +2,9 @@
  * @changes 2026 KOCMOHABT (https://github.com/CeladonSS13/Shiptest/pull/2647)
  * @TDLR From anything changes, see History in GIT and PR.
  */
-import { useBackend } from '../backend';
+import { Component } from 'inferno'; // [/CELADON-ADD] - импорт для работы
+import { storage } from 'common/storage';// [/CELADON-ADD] - импорт для работы
+import { useBackend, useLocalState } from '../backend';// [/CELADON-EDIT] - иначе увы. Добавил ", useLocalState"
 import {
   Button,
   ByondUi,
@@ -20,9 +22,20 @@ import {
 import { Window } from '../layouts';
 import { Table } from '../components/Table';
 import { decodeHtmlEntities } from 'common/string';
+// [/CELADON-EDIT] - для работы рефрешера
+// [/CELADON-ADD]
+class MapMountNotifier extends Component {
+  componentDidMount() {
+    this.props.onMount?.();
+  }
+  render() {
+    return null;
+  }
+}
+// [/CELADON-EDIT]
 
 export const HelmConsole = (_props, context) => {
-  const { data } = useBackend(context);
+  const { act, data } = useBackend(context);
   const { mapRef, isViewer } = data;
   return (
     <Window width={1130} height={700}>
@@ -44,6 +57,7 @@ export const HelmConsole = (_props, context) => {
                 type: 'map',
               }}
             />
+            <MapMountNotifier onMount={() => act('map_mounted')} />
           </Stack.Item>
           <Stack.Item width="230px" overflowX="auto">
             {!!data.docked && (
@@ -77,15 +91,13 @@ const SharedContent = (_props, context) => {
           />
         }
         buttons={
-          <>
-            <Button
+          <Button
               tooltip="Refresh Ship Stats"
               tooltipPosition="left"
               icon="sync"
               disabled={isViewer}
               onClick={() => act('reload_ship')}
             />
-          </>
         }
       >
         <LabeledList>
@@ -126,7 +138,7 @@ const SharedContent = (_props, context) => {
           )}
         </LabeledList>
       </Section>
-      <Section title="Radar" 
+      <Section title="Radar"
         buttons={
           <>
             <Button // [CELADON-ADD] - Signal S.O.S - mod_celadon\wideband\code\signal.dm
@@ -319,7 +331,7 @@ const ShipContent = (_props, context) => {
                 <Table.Cell collapsing>
                   <Button
                     content={
-                      engine.name.len < 14
+                      engine.name.length < 14// [/CELADON-EDIT] это чё за пакемон был. len нету
                         ? engine.name
                         : engine.name.slice(0, 10) + '...'
                     }
@@ -378,6 +390,101 @@ const ShipContent = (_props, context) => {
 };
 
 // Arrow directional controls
+// [/CELADON-EDIT] Мега вставка, которая даёт возможность хукать кнопочки до взаимодествия их с миром
+// [/CELADON-ADD]
+const KEYBIND_STORAGE_KEY = 'helm-keybinds-v1';
+
+const DEFAULT_KEYBINDS = {
+  forward: 'KeyW',
+  back: 'KeyS',
+  rotate_left: 'KeyA',
+  rotate_right: 'KeyD',
+  stop: 'Space',
+};
+
+const ACTION_LABELS = {
+  forward: 'Forward',
+  back: 'Back',
+  rotate_left: 'Rotate L',
+  rotate_right: 'Rotate R',
+  stop: 'Stop',
+};
+
+const keyLabel = (code) => {
+  if (!code) return '-';
+  if (code.startsWith('Key')) return code.slice(3);
+  if (code.startsWith('Digit')) return code.slice(5);
+  if (code.startsWith('Numpad')) return 'Num ' + code.slice(6);
+  const names = { ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right' };
+  return names[code] || code;
+};
+
+const isTypingTarget = (target) =>
+  !!target &&
+  (target.tagName === 'INPUT' ||
+    target.tagName === 'TEXTAREA' ||
+    target.isContentEditable);
+
+class HelmKeys extends Component {
+  constructor(props) {
+    super(props);
+    this.handleKey = this.handleKey.bind(this);
+  }
+
+  componentDidMount() {
+    window.addEventListener('keydown', this.handleKey, true);
+    window.addEventListener('keyup', this.handleKey, true);
+    storage
+      .get(KEYBIND_STORAGE_KEY)
+      .then((saved) => {
+        if (saved && typeof saved === 'object' && saved.bindings) {
+          this.props.onLoad(saved);
+        }
+      })
+      .catch(() => {});
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.handleKey, true);
+    window.removeEventListener('keyup', this.handleKey, true);
+  }
+
+  handleKey(e) {
+    const { enabled, bindings, listening } = this.props;
+    if (e.isComposing || isTypingTarget(e.target)) {
+      return;
+    }
+    const isDown = e.type === 'keydown';
+    if (listening) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!isDown || e.repeat) return;
+      if (e.code === 'Escape') {
+        this.props.onCancel();
+      } else if (!/^(Shift|Control|Alt|Meta|Tab)/.test(e.code)) {
+        this.props.onBind(listening, e.code);
+      }
+      return;
+    }
+    if (!enabled || e.ctrlKey || e.altKey || e.metaKey) {
+      return;
+    }
+    const actionId = Object.keys(bindings).find((id) => bindings[id] === e.code);
+    if (!actionId) {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    if (isDown && !e.repeat) {
+      this.props.onAction(actionId);
+    }
+  }
+
+  render() {
+    return null;
+  }
+}
+// [/CELADON-EDIT]
 const ShipControlContent = (_props, context) => {
   const { act, data } = useBackend(context);
   const {
@@ -403,11 +510,75 @@ const ShipControlContent = (_props, context) => {
     southwest: 2 + 8,
     stop: -1,
   };
+  // [/CELADON-EDIT] тоже к теме управления клавой
+  // [/CELADON-ADD]
+  const [kbEnabled, setKbEnabled] = useLocalState(context, 'kbEnabled', false);
+  const [kbBindings, setKbBindings] = useLocalState(context, 'kbBindings', DEFAULT_KEYBINDS);
+  const [kbListening, setKbListening] = useLocalState(context, 'kbListening', null);
+  const [kbDialog, setKbDialog] = useLocalState(context, 'kbDialog', false);
+
+  const saveKeys = (enabled, bindings) => {
+    storage.set(KEYBIND_STORAGE_KEY, { enabled, bindings }).catch(() => {});
+  };
+  const doAction = (id) => {
+    if (!flyable) return;
+    if (id === 'forward') act('change_heading', { dir: DIRECTIONS.north });
+    if (id === 'back') act('change_heading', { dir: DIRECTIONS.south });
+    if (id === 'rotate_left') act('rotate_left');
+    if (id === 'rotate_right') act('rotate_right');
+    if (id === 'stop' && !(burnDirection === 0 && !speed)) act('stop');
+  };
+  const bindKey = (id, code) => {
+    const next = { ...kbBindings };
+    for (const other of Object.keys(next)) {
+      if (next[other] === code) next[other] = next[id]; // swap on conflict
+    }
+    next[id] = code;
+    setKbBindings(next);
+    setKbListening(null);
+    saveKeys(kbEnabled, next);
+  };
+  // [/CELADON-EDIT] тоже к теме управления клавой
   return (
+  // [/CELADON-EDIT] оборачиваем всё во фрагмент, так же для клавы
+  // [/CELADON-ADD]
+  <>
+    <HelmKeys
+      enabled={kbEnabled}
+      bindings={kbBindings}
+      listening={kbListening}
+      onAction={doAction}
+      onBind={bindKey}
+      onCancel={() => setKbListening(null)}
+      onLoad={(saved) => {
+        setKbBindings({ ...DEFAULT_KEYBINDS, ...saved.bindings });
+        setKbEnabled(!!saved.enabled);
+      }}
+    />
     <Section
       title="Navigation"
       buttons={
         <>
+          <Button
+            tooltip={kbEnabled ? 'Keyboard control: ON' : 'Keyboard control: OFF'}
+            tooltipPosition="left"
+            icon="keyboard"
+            selected={kbEnabled}
+            onClick={() => {
+              setKbEnabled(!kbEnabled);
+              saveKeys(!kbEnabled, kbBindings);
+            }}
+          />
+          <Button
+            tooltip="Rebind keys"
+            tooltipPosition="left"
+            icon="cog"
+            selected={kbDialog}
+            onClick={() => {
+              setKbDialog(!kbDialog);
+              setKbListening(null);
+            }}
+          />
           <Button
             tooltip="Undock"
             tooltipPosition="left"
@@ -437,6 +608,39 @@ const ShipControlContent = (_props, context) => {
         </>
       }
     >
+      {!!kbDialog && (
+        <Section
+          level={2}
+          title="Key bindings"
+          buttons={
+            <Button
+              icon="undo"
+              content="Reset"
+              onClick={() => {
+                setKbBindings(DEFAULT_KEYBINDS);
+                setKbListening(null);
+                saveKeys(kbEnabled, DEFAULT_KEYBINDS);
+              }}
+            />
+          }>
+          <LabeledList>
+            {Object.keys(ACTION_LABELS).map((id) => (
+              <LabeledList.Item key={id} label={ACTION_LABELS[id]}>
+                <Button
+                  fluid
+                  selected={kbListening === id}
+                  content={
+                    kbListening === id
+                      ? 'Press a key (Esc: cancel)'
+                      : keyLabel(kbBindings[id])
+                  }
+                  onClick={() => setKbListening(kbListening === id ? null : id)}
+                />
+              </LabeledList.Item>
+            ))}
+          </LabeledList>
+        </Section>
+      )}
       <LabeledControls>
         <LabeledControls.Item label="Direction" width={'100%'}>
           <Table collapsing>
@@ -549,5 +753,8 @@ const ShipControlContent = (_props, context) => {
         </LabeledControls.Item>
       </LabeledControls>
     </Section>
+  </>
   );
+
 };
+// [/CELADON-EDIT]
