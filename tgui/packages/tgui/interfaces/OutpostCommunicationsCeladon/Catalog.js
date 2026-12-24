@@ -33,15 +33,24 @@ export const CargoCatalog = (props, context) => {
     ''
   );
 
-  const [cart, setCart] = useSharedState(context, 'cart', []);
+  const [cart, setCart] = useSharedState(context, 'cart', []); // [/CELADON-EDIT] - тееперь только id
 
+  const allPacks = supplies.flatMap((s) => s.packs);
+  const cartPacks = cart.map((id) => allPacks.find((p) => p.id === id)).filter(Boolean);
+
+  const cartTotal = cartPacks.reduce((sum, p) => sum + (p.discountedcost || p.cost), 0);
+// [/CELADON-EDIT]
   const MAX_CART_ITEMS = 20;
 
+  // [/CELADON-REMOVE]
+/*
   const cartTotal = cart.reduce(
     (cartTotal, entry) =>
       cartTotal + (entry.discountedcost ? entry.discountedcost : entry.cost),
     0
   );
+*/
+// [/CELADON-REMOVE]
 
   const activeSupply =
     activeSupplyName === 'search_results'
@@ -69,8 +78,7 @@ export const CargoCatalog = (props, context) => {
               disabled={cart.length === 0 || cart.length > MAX_CART_ITEMS}
               onClick={() => {
                 act('purchase', {
-                  cart: cart,
-                  total: cartTotal,
+                  cart: cart, // [/CELADON-EDIT] - цену сам расчитает, иначе могут заорбузить
                 });
                 setCart([]);
               }}
@@ -83,7 +91,7 @@ export const CargoCatalog = (props, context) => {
         {cart.length !== 0 ? (
           <Collapsible title="Order Contents">
             <Table>
-              {cart.map((pack, index) => {
+              {cartPacks.map((pack, index) => { // cart -> cartPacks
                 return (
                   <Table.Row key={index} className="candystripe">
                     <Table.Cell collapsing>
@@ -196,7 +204,7 @@ export const CargoCatalog = (props, context) => {
                         tooltip={pack.desc}
                         tooltipPosition="left"
                         disabled={cart.length >= MAX_CART_ITEMS}
-                        onClick={() => setCart(cart.concat(pack))}
+                        onClick={() => setCart(cart.concat(pack.id))} // [/CELADON-EDIT] pack -> pack.id
                       >
                         {formatMoney(
                           (self_paid && !pack.goody) || app_cost
