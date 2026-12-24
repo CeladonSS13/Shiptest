@@ -36,6 +36,8 @@ SUBSYSTEM_DEF(overmap)
 	///Whether or not a ship is currently being spawned. Used to prevent multiple ships from being spawned at once.
 	var/ship_spawning //TODO: Make a proper queue for this
 
+	var/last_fire_dbg = 0 // [/CELADON-ADD] - переменная для записи времени работы. Нужна чуть ниже
+
 /datum/controller/subsystem/overmap/get_metrics()
 	. = ..()
 	var/list/cust = list()
@@ -104,6 +106,15 @@ SUBSYSTEM_DEF(overmap)
 	return create_new_star_system(new system_to_spawn)
 
 /datum/controller/subsystem/overmap/fire()
+// [/CELADON-ADD] - теперь при крит зависаниях, в рантайм логер будет отправляться об этом данные. Они, конечно, мало что дают... но хоть так поймём, что беда есть, а не просто пролаги
+	if(last_fire_dbg && (REALTIMEOFDAY - last_fire_dbg) > 30)
+		var/list/slow = list()
+		for(var/datum/controller/subsystem/SS as anything in Master.subsystems)
+			if(SS.cost > 50)
+				slow += "[SS.name]=[round(SS.cost)]ms"
+		log_world("OVERMAP_STALL: [round((REALTIMEOFDAY - last_fire_dbg) / 10, 0.1)]s | slow: [slow.Join(", ")]")
+	last_fire_dbg = REALTIMEOFDAY
+// [/CELADON-ADD]
 #ifndef NOOVERMAP
 	for(var/datum/overmap_star_system/current_system as anything in tracked_star_systems)
 		if(!current_system.encounters_refresh)
