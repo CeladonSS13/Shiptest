@@ -3,12 +3,12 @@
 /turf/closed/wall/mineral/plastitanium,
 /area/ship/crew)
 "bm" = (
-/obj/machinery/computer/security/telescreen/directional/south,
-/obj/machinery/computer/crew{
-	dir = 1
-	},
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
+	},
+/obj/item/radio/intercom/directional/south,
+/obj/structure/chair/comfy/shuttle{
+	dir = 4
 	},
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
@@ -36,6 +36,9 @@
 /obj/machinery/power/ship_gravity,
 /obj/structure/cable,
 /obj/machinery/light/directional/west,
+/obj/effect/turf_decal/techfloor{
+	dir = 8
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
 "bI" = (
@@ -90,9 +93,6 @@
 /obj/effect/turf_decal/industrial/outline/orange,
 /turf/open/floor/plasteel/dark,
 /area/ship/cargo)
-"dk" = (
-/turf/closed/wall/mineral/plastitanium,
-/area/ship/hallway/starboard)
 "dC" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
 	dir = 4
@@ -104,13 +104,13 @@
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 1
 	},
+/obj/machinery/firealarm/directional/north{
+	pixel_x = -6;
+	pixel_y = 36
+	},
 /obj/structure/extinguisher_cabinet/directional/north{
 	pixel_y = 27;
-	pixel_x = 4
-	},
-/obj/machinery/firealarm/directional/north{
-	pixel_x = -8;
-	pixel_y = 36
+	pixel_x = 6
 	},
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
@@ -136,9 +136,9 @@
 	pixel_x = 8;
 	pixel_y = 5
 	},
-/obj/item/storage/firstaid{
-	pixel_y = 5;
-	pixel_x = -8
+/obj/item/storage/firstaid/regular{
+	pixel_x = -8;
+	pixel_y = 5
 	},
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
@@ -196,6 +196,9 @@
 	dir = 8
 	},
 /obj/machinery/power/port_gen/pacman/super,
+/obj/effect/turf_decal/techfloor{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
 "eR" = (
@@ -304,7 +307,7 @@
 	dir = 8
 	},
 /turf/open/floor/plating,
-/area/ship/hallway/starboard)
+/area/ship/cargo)
 "gq" = (
 /obj/structure/closet/secure_closet/armorycage{
 	req_access = null
@@ -342,6 +345,9 @@
 	},
 /obj/structure/cable{
 	icon_state = "1-2"
+	},
+/obj/effect/turf_decal/techfloor{
+	dir = 8
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
@@ -381,7 +387,8 @@
 	dir = 8
 	},
 /obj/machinery/door/airlock/hatch{
-	dir = 4
+	dir = 4;
+	name = "Dormitories"
 	},
 /turf/open/floor/plasteel,
 /area/ship/crew/dorm)
@@ -489,6 +496,14 @@
 /obj/effect/turf_decal/borderfloor{
 	dir = 1
 	},
+/obj/machinery/firealarm/directional/north{
+	pixel_x = -6;
+	pixel_y = 36
+	},
+/obj/structure/extinguisher_cabinet/directional/north{
+	pixel_y = 27;
+	pixel_x = 6
+	},
 /turf/open/floor/plasteel,
 /area/ship/hallway/starboard)
 "jk" = (
@@ -522,16 +537,33 @@
 /obj/effect/turf_decal/borderfloorblack{
 	dir = 1
 	},
-/obj/structure/extinguisher_cabinet/directional/north{
-	pixel_y = 27
-	},
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /obj/machinery/firealarm/directional/north{
-	pixel_x = 8;
+	pixel_x = -6;
 	pixel_y = 36
+	},
+/obj/structure/extinguisher_cabinet/directional/north{
+	pixel_y = 27;
+	pixel_x = 6
 	},
 /turf/open/floor/plasteel/tech/techmaint,
 /area/ship/cargo)
+"km" = (
+/obj/structure/cable{
+	icon_state = "1-2"
+	},
+/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
+/obj/machinery/door/airlock{
+	name = "Crew Quarters"
+	},
+/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/structure/catwalk/over/plated_catwalk,
+/turf/open/floor/plating,
+/area/ship/crew)
 "ku" = (
 /obj/structure/cable{
 	icon_state = "1-2"
@@ -684,13 +716,18 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/engineering/glass{
 	dir = 4;
 	name = "Port Engines"
 	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 8
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
-/area/ship/hallway/port)
+/area/ship/engineering/engines/port)
 "pr" = (
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -746,7 +783,6 @@
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
 	},
-/obj/effect/turf_decal/siding/wood/maple,
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "qb" = (
@@ -755,7 +791,7 @@
 "qd" = (
 /obj/machinery/washing_machine{
 	pixel_x = -1;
-	pixel_y = 20;
+	pixel_y = 13;
 	should_we_be_dense = 0;
 	density = 0
 	},
@@ -789,18 +825,19 @@
 /area/ship/crew)
 "qM" = (
 /obj/machinery/atmospherics/components/unary/tank/air{
-	dir = 1;
 	piping_layer = 2
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
 /turf/open/floor/plating,
 /area/ship/engineering/engines/port)
 "qZ" = (
-/obj/structure/table/reinforced,
-/obj/machinery/jukebox/boombox,
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 1
 	},
+/obj/machinery/computer/crew{
+	dir = 8
+	},
+/obj/machinery/computer/security/telescreen/directional/east,
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "rf" = (
@@ -836,6 +873,10 @@
 	},
 /obj/item/clothing/gloves/nitrile,
 /obj/item/clothing/mask/surgical,
+/obj/item/book/manual/wiki/surgery{
+	pixel_y = -2;
+	pixel_x = 7
+	},
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
 "rP" = (
@@ -1006,13 +1047,18 @@
 	dir = 4
 	},
 /obj/structure/catwalk/over/plated_catwalk,
-/obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/hatch{
 	dir = 4;
-	name = "Cargo Access"
+	name = "Cargo Bay"
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 8
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 4
 	},
 /turf/open/floor/plating,
-/area/ship/hallway/starboard)
+/area/ship/cargo)
 "ug" = (
 /obj/effect/turf_decal/borderfloor,
 /turf/open/floor/plasteel,
@@ -1073,6 +1119,13 @@
 	icon_state = "1-8"
 	},
 /obj/effect/turf_decal/borderfloor,
+/obj/structure/extinguisher_cabinet/directional/south{
+	pixel_x = -3
+	},
+/obj/machinery/firealarm/directional/south{
+	pixel_x = 8;
+	pixel_y = -30
+	},
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
 "vU" = (
@@ -1142,7 +1195,8 @@
 /area/ship/bridge)
 "xx" = (
 /obj/structure/closet/secure_closet/freezer/fridge{
-	populate = 0
+	populate = 0;
+	req_access = null
 	},
 /obj/effect/turf_decal/corner/opaque/white/diagonal,
 /obj/effect/turf_decal/siding/wood{
@@ -1220,13 +1274,6 @@
 /obj/effect/turf_decal/spline/fancy/transparent/lime/corner{
 	dir = 4
 	},
-/obj/structure/extinguisher_cabinet/directional/north{
-	pixel_y = 27
-	},
-/obj/machinery/firealarm/directional/north{
-	pixel_x = 8;
-	pixel_y = 36
-	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
@@ -1274,6 +1321,9 @@
 	dir = 4;
 	pixel_y = 10;
 	pixel_x = -16
+	},
+/obj/effect/turf_decal/techfloor{
+	dir = 8
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
@@ -1351,7 +1401,9 @@
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/port)
 "Ax" = (
-/obj/machinery/door/airlock/external/glass,
+/obj/machinery/door/airlock/external/glass{
+	name = "internal airlock"
+	},
 /obj/effect/mapping_helpers/airlock/cyclelink_helper{
 	dir = 1
 	},
@@ -1569,7 +1621,9 @@
 /obj/effect/turf_decal/spline/fancy/opaque/nsorange/corner{
 	dir = 8
 	},
-/obj/structure/closet/firecloset/full,
+/obj/structure/closet/firecloset/full{
+	anchored = 1
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/engines/starboard)
 "CH" = (
@@ -1579,11 +1633,12 @@
 /obj/effect/turf_decal/spline/fancy/opaque/nsorange{
 	dir = 4
 	},
+/obj/machinery/firealarm/directional/west,
+/obj/effect/turf_decal/techfloor{
+	dir = 8
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
-"CR" = (
-/turf/closed/wall/mineral/plastitanium/nodiagonal,
-/area/ship/hallway/starboard)
 "Db" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/light/floor,
@@ -1651,18 +1706,6 @@
 "EC" = (
 /turf/closed/wall/mineral/plastitanium,
 /area/ship/engineering/engines/starboard)
-"EG" = (
-/obj/structure/cable{
-	icon_state = "4-8"
-	},
-/obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4{
-	dir = 4
-	},
-/obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
-	dir = 4
-	},
-/turf/open/floor/plasteel,
-/area/ship/hallway/port)
 "EL" = (
 /obj/structure/table/optable,
 /obj/machinery/defibrillator_mount/loaded{
@@ -1682,6 +1725,9 @@
 	},
 /obj/structure/closet/crate,
 /obj/item/stack/sheet/mineral/uranium/ten,
+/obj/effect/turf_decal/techfloor{
+	dir = 8
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
 "Fo" = (
@@ -1763,6 +1809,9 @@
 /obj/structure/closet/secure_closet/engineering_electrical,
 /obj/item/storage/box/lights/mixed,
 /obj/item/book/manual/wiki/engineering,
+/obj/effect/turf_decal/techfloor{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
 "Gn" = (
@@ -1772,6 +1821,9 @@
 	},
 /obj/structure/cable{
 	icon_state = "0-8"
+	},
+/obj/effect/turf_decal/techfloor{
+	dir = 4
 	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
@@ -1801,11 +1853,14 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 1
 	},
-/obj/machinery/door/firedoor/heavy,
 /obj/structure/catwalk/over/plated_catwalk,
 /obj/machinery/door/airlock/medical/glass{
-	name = "Medbay"
+	name = "Infirmary"
 	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
+/obj/machinery/door/firedoor/border_only,
 /turf/open/floor/plating,
 /area/ship/medical)
 "GX" = (
@@ -1845,9 +1900,12 @@
 	},
 /obj/structure/catwalk/over/plated_catwalk,
 /obj/machinery/door/airlock/research/glass{
-	name = "Research and Robotics"
+	name = "Science Lab"
 	},
-/obj/machinery/door/firedoor/heavy,
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
 /turf/open/floor/plating,
 /area/ship/science)
 "Io" = (
@@ -1871,10 +1929,10 @@
 /area/ship/engineering/engines/starboard)
 "II" = (
 /obj/structure/table/reinforced,
-/obj/machinery/fax/indie,
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 9
 	},
+/obj/machinery/jukebox/boombox,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "IN" = (
@@ -1884,7 +1942,9 @@
 /obj/structure/chair{
 	dir = 8
 	},
-/obj/item/radio/intercom/directional/north,
+/obj/item/radio/intercom/directional/north{
+	pixel_x = 2
+	},
 /obj/machinery/firealarm/directional/north{
 	pixel_x = -13
 	},
@@ -1908,13 +1968,6 @@
 /area/ship/cargo)
 "Jx" = (
 /obj/structure/table,
-/obj/item/assembly/prox_sensor{
-	pixel_y = 3;
-	pixel_x = 6
-	},
-/obj/item/bot_assembly/hygienebot{
-	pixel_x = -3
-	},
 /obj/structure/closet/firecloset/wall/directional/north{
 	pixel_x = -2
 	},
@@ -1959,6 +2012,9 @@
 	},
 /obj/item/multitool,
 /obj/item/clothing/head/welding,
+/obj/effect/turf_decal/techfloor{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
 "JV" = (
@@ -1983,7 +2039,6 @@
 /area/ship/crew)
 "Kb" = (
 /obj/machinery/atmospherics/components/unary/tank/air{
-	dir = 1;
 	piping_layer = 2
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
@@ -1997,12 +2052,11 @@
 /turf/open/floor/plating,
 /area/ship/engineering/engines/starboard)
 "Ke" = (
-/obj/structure/table/reinforced,
-/obj/item/storage/toolbox/emergency{
-	pixel_x = -4
-	},
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 6
+	},
+/obj/machinery/modular_computer/console/preset/command{
+	dir = 8
 	},
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
@@ -2026,13 +2080,18 @@
 	dir = 4
 	},
 /obj/structure/catwalk/over/plated_catwalk,
-/obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/command/glass{
 	dir = 4;
 	name = "Bridge"
 	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 8
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 4
 	},
 /turf/open/floor/plating,
 /area/ship/bridge)
@@ -2047,14 +2106,19 @@
 	dir = 4
 	},
 /obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/engineering/glass{
 	name = "Electrical"
+	},
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
 	},
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "KG" = (
-/obj/machinery/suit_storage_unit/mining,
+/obj/machinery/suit_storage_unit/mining{
+	req_access = null
+	},
 /obj/effect/turf_decal/industrial/outline/orange,
 /turf/open/floor/plasteel/dark,
 /area/ship/cargo)
@@ -2066,10 +2130,10 @@
 /area/ship/crew)
 "KU" = (
 /obj/machinery/light/floor,
-/obj/item/radio/intercom/directional/west,
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 8
 	},
+/obj/item/radio/intercom/wideband/directional/west,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "La" = (
@@ -2133,8 +2197,7 @@
 /obj/docking_port/mobile{
 	launch_status = 0;
 	dir = 8;
-	preferred_direction = 8;
-	port_direction = 4
+	preferred_direction = 4
 	},
 /obj/structure/cable{
 	icon_state = "1-8"
@@ -2211,6 +2274,9 @@
 	pixel_y = -4
 	},
 /obj/structure/reagent_dispensers/fueltank,
+/obj/effect/turf_decal/techfloor{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
 /area/ship/engineering/electrical)
 "Ml" = (
@@ -2226,12 +2292,11 @@
 /turf/open/floor/carpet/blue,
 /area/ship/bridge)
 "MJ" = (
-/obj/machinery/modular_computer/console/preset/command{
-	dir = 8
-	},
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 5
 	},
+/obj/structure/table/reinforced,
+/obj/machinery/fax/indie,
 /turf/open/floor/plasteel/white,
 /area/ship/bridge)
 "Nd" = (
@@ -2264,6 +2329,14 @@
 /obj/item/bodypart/r_arm/robot{
 	pixel_y = 4;
 	pixel_x = 7
+	},
+/obj/item/bot_assembly/hygienebot{
+	pixel_x = -32;
+	pixel_y = -6
+	},
+/obj/item/assembly/prox_sensor{
+	pixel_y = -6;
+	pixel_x = -28
 	},
 /turf/open/floor/plasteel/tech/grid,
 /area/ship/science)
@@ -2325,6 +2398,7 @@
 /obj/machinery/vending/wallmed/ship{
 	pixel_x = 24
 	},
+/obj/item/storage/belt/medical/webbing,
 /turf/open/floor/plasteel/white,
 /area/ship/medical)
 "Pg" = (
@@ -2400,20 +2474,29 @@
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2{
 	dir = 4
 	},
-/obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/engineering/glass{
 	dir = 4;
 	name = "Starboard Engines"
 	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 8
+	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 4
+	},
 /turf/open/floor/plasteel/dark,
-/area/ship/hallway/starboard)
+/area/ship/engineering/engines/starboard)
 "Rj" = (
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/machinery/door/airlock/command{
-	name = "Captain Quarters"
+	name = "Captain Quarters";
+	req_access = list(20)
 	},
-/obj/machinery/door/firedoor/heavy,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
+/obj/machinery/door/firedoor/border_only,
 /turf/open/floor/plasteel/tech,
 /area/ship/bridge)
 "Rr" = (
@@ -2456,7 +2539,10 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/supply/hidden/layer2,
 /obj/structure/catwalk/over/plated_catwalk,
-/obj/machinery/door/firedoor/heavy,
+/obj/machinery/door/firedoor/border_only,
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
 /turf/open/floor/plating,
 /area/ship/crew)
 "RL" = (
@@ -2520,10 +2606,13 @@
 	},
 /obj/machinery/atmospherics/pipe/simple/scrubbers/hidden/layer4,
 /obj/structure/catwalk/over/plated_catwalk/dark,
-/obj/machinery/door/firedoor/heavy,
 /obj/machinery/door/airlock/engineering/glass{
 	name = "Electrical"
 	},
+/obj/machinery/door/firedoor/border_only{
+	dir = 1
+	},
+/obj/machinery/door/firedoor/border_only,
 /turf/open/floor/plating,
 /area/ship/engineering/electrical)
 "Sx" = (
@@ -2554,7 +2643,8 @@
 	pixel_y = 26;
 	pixel_x = -4;
 	specialfunctions = 4;
-	normaldoorcontrol = 1
+	normaldoorcontrol = 1;
+	name = "Privacy"
 	},
 /turf/open/floor/plasteel,
 /area/ship/crew)
@@ -2567,13 +2657,6 @@
 	},
 /obj/effect/turf_decal/borderfloor,
 /obj/effect/turf_decal/spline/fancy/transparent/lime/corner,
-/obj/structure/extinguisher_cabinet/directional/south{
-	pixel_x = -3
-	},
-/obj/machinery/firealarm/directional/south{
-	pixel_x = 8;
-	pixel_y = -30
-	},
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
@@ -2667,7 +2750,6 @@
 /area/ship/medical)
 "UH" = (
 /obj/machinery/holopad/emergency/command,
-/obj/item/radio/intercom/wideband/directional/west,
 /obj/effect/turf_decal/spline/fancy/opaque/nanotrasenbluelight{
 	dir = 8
 	},
@@ -2822,11 +2904,12 @@
 "Yr" = (
 /obj/machinery/atmospherics/pipe/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/manifold/scrubbers/hidden/layer4,
-/obj/effect/turf_decal/spline/fancy/transparent/blue{
-	dir = 4
-	},
 /obj/structure/cable{
 	icon_state = "4-8"
+	},
+/obj/effect/turf_decal/borderfloor,
+/obj/effect/turf_decal/spline/fancy/transparent/blue{
+	dir = 4
 	},
 /turf/open/floor/plasteel,
 /area/ship/hallway/port)
@@ -2937,6 +3020,9 @@
 	},
 /turf/open/floor/plating,
 /area/ship/engineering/engines/port)
+"ZH" = (
+/turf/closed/wall/mineral/plastitanium/nodiagonal,
+/area/ship/crew/dorm)
 "ZJ" = (
 /obj/effect/turf_decal/borderfloor{
 	dir = 1
@@ -3120,8 +3206,8 @@ Wi
 Wi
 Wi
 Wi
-mB
-mB
+Wi
+Wi
 pn
 nR
 nR
@@ -3131,8 +3217,8 @@ nR
 nR
 nR
 Rc
-dk
-dk
+EC
+EC
 EC
 EC
 EC
@@ -3198,13 +3284,13 @@ Sb
 qb
 eb
 SQ
-nR
+ZH
 nR
 nR
 hf
 nR
 nR
-nR
+ZH
 yk
 lb
 Ws
@@ -3223,7 +3309,7 @@ rX
 GU
 AQ
 eR
-Rx
+km
 TR
 qD
 bQ
@@ -3297,7 +3383,7 @@ mB
 mB
 mB
 ZJ
-EG
+eJ
 aD
 aD
 aD
@@ -3307,7 +3393,7 @@ aD
 aD
 ub
 gm
-CR
+Jg
 hp
 hp
 hp
